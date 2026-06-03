@@ -1,0 +1,93 @@
+server:
+  host: 0.0.0.0
+  port: 8000
+storage:
+  workdir: /srv/agent/workdir
+  sqlite: /srv/agent/state/agent.sqlite3
+providers:
+  local_llama:
+    type: llama_cpp
+    base_url: http://127.0.0.1:8080
+    api_key_env: ''
+  bothub:
+    type: openai_compatible
+    base_url: https://bothub.chat/api/v2/openai/v1
+    api_key_env: BOTHUB_API_KEY
+  openrouter:
+    type: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+models:
+  bothub/gpt-4.1-mini:
+    provider: bothub
+    model_id: gpt-4.1-mini
+    context_window: 128000
+    local: false
+  bothub/gpt-4.1:
+    provider: bothub
+    model_id: gpt-4.1
+    context_window: 128000
+    local: false
+  bothub/claude-sonnet-4:
+    provider: bothub
+    model_id: claude-sonnet-4
+    context_window: 200000
+    local: false
+  openrouter/google/gemini-2.5-flash-lite:
+    provider: openrouter
+    model_id: google/gemini-2.5-flash-lite
+    context_window: 1048576
+    local: false
+    free: true
+  llama/qwen3-8b:
+    provider: local_llama
+    model_id: qwen3-8b-local
+    context_window: 4096
+    local: true
+roles:
+  local:
+    general: llama/qwen3-8b
+  cloud:
+    cheap: bothub/gpt-4.1-mini
+    strong: bothub/gpt-4.1
+    code: bothub/claude-sonnet-4
+routing:
+  max_local_repair_attempts: 2
+  max_cloud_repair_attempts: 2
+  always_cloud_for:
+  - 1c
+  - vanessa
+  rules:
+    markdown:
+      low: local.general
+      medium: local.general
+      high: cloud.strong
+    plantuml:
+      low: local.general
+      medium: local.general
+      high: cloud.strong
+    gherkin:
+      low: local.general
+      medium: local.general
+      high: cloud.strong
+    python:
+      low: local.general
+      medium: local.general
+      high: cloud.code
+    1c:
+      low: cloud.code
+      medium: cloud.code
+      high: cloud.code
+retry:
+  max_attempts: 4
+  backoff_sec:
+  - 2
+  - 5
+  - 15
+  - 30
+circuit_breaker:
+  failure_threshold: 5
+  recovery_timeout_sec: 300
+budget:
+  max_daily_rub: 100
+  alert_threshold: 80
