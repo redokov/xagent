@@ -1,0 +1,25 @@
+[Unit]
+Description=llama.cpp server (Qwen3-8B)
+After=network.target
+
+[Service]
+Type=simple
+User=redokov
+Group=redokov
+WorkingDirectory=/srv/models
+Environment="LD_LIBRARY_PATH=/usr/local/bin/ggml:/usr/local/lib"
+Environment="GGML_BACKEND_PATH=/usr/local/bin/ggml/libggml-cpu-x64.so"
+ExecStart=/usr/local/bin/llama-server \
+    -m /srv/models/qwen3-8b-q5_k_m.gguf \
+    -c 4096 \
+    -t 6 \
+    --host 127.0.0.1 \
+    --port 8080 \
+    --api-key "" \
+    --no-mmap \
+    --parallel 1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

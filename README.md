@@ -1,12 +1,41 @@
-# Agent Forge
+# xAgent (Agent Forge)
 
-Гибридная агентская система для генерации артефактов (MD-документы, PlantUML, Gherkin, Python, 1С) через локальные и облачные LLM.
+Гибридный агент для генерации артефактов (MD, PlantUML, Gherkin, Python, 1С) через локальные (Qwen3-8B) и облачные (Bothub, OpenRouter) LLM.
 
-## Быстрый старт
-1. Скопируйте `.env.example` в `.env` и заполните ключи API.
-2. Установите зависимости: `pip install -r requirements.txt`.
-3. Настройте systemd-сервисы (см. `systemd/`).
-4. Отправьте запрос: `curl -X POST http://localhost:8000/task -H "Content-Type: application/json" -d '{"artifact_type":"1c","prompt":"..."}'`
+## Возможности
+- Локальный инференс на llama.cpp (Qwen3-8B Q5_K_M)
+- Облачные модели: Bothub (gpt-4.1-mini, gpt-4.1, claude-sonnet-4), OpenRouter (gemini-2.5-flash-lite)
+- Маршрутизация по типу артефакта и сложности
+- Retry, circuit breaker, бюджет (в разработке)
 
-## Архитектура
-См. `docs/architecture.md`.
+## Установка на сервер (Debian 12)
+```bash
+cd /srv
+git clone git@github.com:redokov/xagent.git agent
+cd agent
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # заполните ключи API
+sudo cp deploy/systemd/*.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now llama-server agent-server
+Использование
+Отправка задачи с клиента (ноутбук):
+
+bash
+curl -X POST http://<IP десктопа>:8000/task \
+  -H "Content-Type: application/json" \
+  -d '{"artifact_type":"1c", "prompt":"Выгрузка справочника Номенклатура"}'
+Типы артефактов: md, puml, feature, py, 1c.
+
+Архитектура
+См. docs/architecture.md
+
+Деплой
+Для обновления кода на сервере:
+
+bash
+cd /srv/agent
+git pull
+sudo systemctl restart agent-server

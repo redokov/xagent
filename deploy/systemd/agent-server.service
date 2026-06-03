@@ -1,0 +1,17 @@
+[Unit]
+Description=Agent Forge Server
+After=network.target redis-server.service llama-server.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=redokov
+Group=redokov
+WorkingDirectory=/srv/agent
+EnvironmentFile=/srv/agent/.env
+ExecStart=/srv/agent/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
