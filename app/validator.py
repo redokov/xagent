@@ -12,7 +12,9 @@ with open(config_path) as f:
     config = yaml.safe_load(f)
 
 TOOLS = config.get("tools", {})
-VALIDATION_TIMEOUT = TOOLS.get("validation_timeout", 30)
+# Приоритет: таймаут из секции timeouts, затем из tools, затем 30
+TIMEOUTS = config.get("timeouts", {})
+VALIDATION_TIMEOUT = TIMEOUTS.get("validation") or TOOLS.get("validation_timeout", 30)
 
 
 def _get_cmd(tool_name: str, *args: str) -> list[str]:
@@ -34,18 +36,15 @@ def _extract_code(text: str, artifact_type: str) -> str:
         match = re.search(r"```(?:python)?\s*\n(.*?)\n\s*```", text, re.DOTALL)
         if match:
             return match.group(1).strip()
-        # Если блок не найден, возвращаем текст без строк, начинающихся с ```
         lines = text.strip().splitlines()
         code_lines = [l for l in lines if not l.startswith("```")]
         return "\n".join(code_lines).strip()
 
     # PlantUML
     if t == "puml":
-        # Ищем @startuml ... @enduml
         match = re.search(r"@startuml\s*\n(.*?)\n\s*@enduml", text, re.DOTALL | re.IGNORECASE)
         if match:
             return match.group(0).strip()
-        # Или ```plantuml ... ```
         match = re.search(r"```(?:plantuml)?\s*\n(.*?)\n\s*```", text, re.DOTALL)
         if match:
             return match.group(1).strip()
@@ -68,13 +67,11 @@ def validate_python(code: str) -> tuple[bool, str]:
     """Проверяет Python-код: сначала синтаксис (ast.parse), затем ruff (стиль)."""
     code = _extract_code(code, "py")
 
-    # 1. Синтаксическая проверка
     try:
         ast.parse(code)
     except SyntaxError as e:
         return False, f"SyntaxError: {e.msg} (line {e.lineno})"
 
-    # 2. ruff
     cmd = _get_cmd("ruff", "check", "--quiet", "--stdin-filename", "temp.py", "-")
     try:
         result = subprocess.run(
@@ -87,7 +84,7 @@ def validate_python(code: str) -> tuple[bool, str]:
         if result.returncode != 0 or result.stderr.strip():
             return False, result.stderr.strip() or result.stdout.strip()
     except FileNotFoundError:
-        pass  # ruff отсутствует – не критично
+        pass
     except Exception as e:
         return False, f"Ruff error: {e}"
 
@@ -127,7 +124,6 @@ def validate_gherkin(code: str) -> tuple[bool, str]:
     """Проверяет Gherkin через gherkin-lint + проверка наличия Scenario."""
     code = _extract_code(code, "feature")
 
-    # Проверка на наличие хотя бы одного сценария
     if not re.search(r'Scenario\s*:', code, re.IGNORECASE):
         return False, "Отсутствует ключевое слово Scenario. Добавьте хотя бы один Scenario."
 
@@ -161,7 +157,6 @@ def validate_markdown(code: str) -> tuple[bool, str]:
     return True, ""
 
 
-# Словарь валидаторов
 VALIDATORS = {
     "md": validate_markdown,
     "puml": validate_plantuml,

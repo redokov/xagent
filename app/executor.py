@@ -13,6 +13,12 @@ config_path = Path(__file__).parent.parent / "config.yaml"
 with open(config_path) as f:
     config = yaml.safe_load(f)
 
+# Таймауты из конфига с умолчаниями
+TIMEOUTS = config.get("timeouts", {})
+LOCAL_CONNECT = TIMEOUTS.get("local_connect", 5)
+LOCAL_READ = TIMEOUTS.get("local_read", 120)
+CLOUD_READ = TIMEOUTS.get("cloud_read", 60)
+
 
 def _get_params(model_key: str):
     """Извлекает конфигурацию модели и провайдера по ключу."""
@@ -36,7 +42,7 @@ async def call_model(model_key: str, messages: list, **kwargs):
         payload = {"model": model_cfg["model_id"], "messages": messages}
         try:
             async with httpx.AsyncClient(
-                timeout=httpx.Timeout(10.0, connect=5.0)
+                timeout=httpx.Timeout(LOCAL_READ, connect=LOCAL_CONNECT)
             ) as client:
                 resp = await client.post(url, json=payload)
                 resp.raise_for_status()
@@ -62,7 +68,7 @@ async def call_model(model_key: str, messages: list, **kwargs):
                 messages=messages,
                 api_base=provider["base_url"],
                 api_key=api_key,
-                timeout=30,
+                timeout=CLOUD_READ,
                 **kwargs,
             )
             return response.choices[0].message.content
@@ -95,7 +101,6 @@ async def generate_and_refine(
             content = await call_model(current_model, messages)
         except Exception as e:
             print(f"[AGENT] Model call failed: {e}", flush=True)
-            # Если локальная модель недоступна, эскалируем
             if current_model.startswith("llama/"):
                 current_model = config["roles"]["cloud"]["cheap"]
                 print(f"[AGENT] Escalating to {current_model}", flush=True)
@@ -103,7 +108,6 @@ async def generate_and_refine(
             else:
                 raise
 
-        # Пропускаем валидацию, если нет валидатора
         val_func = validator.VALIDATORS.get(artifact_type)
         if val_func is None:
             print("[AGENT] No validator for this artifact type, returning as is.", flush=True)
@@ -127,14 +131,12 @@ async def generate_and_refine(
             messages.append({"role": "assistant", "content": content})
             messages.append(correction_prompt)
         else:
-            # Последняя попытка: если локальная модель не справилась, эскалируем
             if current_model.startswith("llama/"):
                 current_model = config["roles"]["cloud"]["cheap"]
                 print(f"[AGENT] Local failed, escalating to {current_model}", flush=True)
-                messages = [messages[0]]  # сброс до исходного запроса
+                messages = [messages[0]]
                 continue
             print("[AGENT] Max attempts exhausted, returning last result.", flush=True)
             return content, current_model
 
-    # Если цикл завершился (теоретически не должен), возвращаем что есть
     return content, current_model

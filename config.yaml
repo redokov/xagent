@@ -5,10 +5,10 @@ storage:
   workdir: /srv/agent/workdir
   sqlite: /srv/agent/state/agent.sqlite3
 providers:
-#  local_llama:
-#    type: llama_cpp
-#    base_url: http://127.0.0.1:8080
-#    api_key_env: ''
+  local_llama:
+    type: llama_cpp
+    base_url: http://127.0.0.1:8080
+    api_key_env: ''
   bothub:
     type: openai_compatible
     base_url: https://openai.bothub.ru/v1
@@ -39,11 +39,11 @@ models:
     context_window: 1048576
     local: false
     free: true
-#  llama/qwen3-8b:
-#    provider: local_llama
-#    model_id: qwen3-8b-local
-#    context_window: 4096
-#    local: true
+  llama/qwen3-8b:
+    provider: local_llama
+    model_id: qwen3-8b-local
+    context_window: 4096
+    local: true
 roles:
   local:
     general: llama/qwen3-8b
@@ -57,6 +57,7 @@ routing:
   always_cloud_for:
   - 1c
   - vanessa
+  - plantuml
   rules:
     markdown:
       low: local.general
@@ -64,18 +65,22 @@ routing:
       high: cloud.strong
     plantuml:
       low: local.general
-      medium: local.general
+      medium: cloud.cheap
       high: cloud.strong
+    feature:
+      low: cloud.cheap
+      medium: cloud.cheap
+      high: cloud.cheap
     gherkin:
       low: local.general
-      medium: local.general
+      medium: cloud.cheap
       high: cloud.strong
     python:
       low: local.general
-      medium: local.general
+      medium: cloud.cheap
       high: cloud.code
     py:
-      low: cloud.cheap
+      low: local.general
       medium: cloud.cheap
       high: cloud.cheap
     1c:
@@ -101,4 +106,8 @@ tools:
   gherkin_lint: "gherkin-lint"     # или полный путь, если не в PATH
   java: "java"
   # Таймауты для проверок (сек)
-  validation_timeout: 30
+timeouts:
+  local_connect: 5        # секунд на установку соединения с локальным llama.cpp
+  local_read: 120         # секунд на ожидание ответа от локальной модели
+  cloud_read: 60          # секунд на ожидание ответа от облачной модели
+  validation: 30          # секунд на проверку артефакта валидатором
