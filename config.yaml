@@ -74,6 +74,10 @@ routing:
       low: local.general
       medium: local.general
       high: cloud.code
+    py:
+      low: cloud.cheap
+      medium: cloud.cheap
+      high: cloud.cheap
     1c:
       low: cloud.cheap
       medium: cloud.cheap
@@ -91,3 +95,10 @@ circuit_breaker:
 budget:
   max_daily_rub: 100
   alert_threshold: 80
+tools:
+  ruff: "ruff"                     # команда (должна быть в PATH) или полный путь
+  plantuml_jar: "/srv/agent/tools/plantuml.jar"
+  gherkin_lint: "gherkin-lint"     # или полный путь, если не в PATH
+  java: "java"
+  # Таймауты для проверок (сек)
+  validation_timeout: 30
