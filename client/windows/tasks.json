@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Agent: eEPC from Markdown",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-ExecutionPolicy", "Bypass",
+        "-File", "${workspaceFolder}\\send_eepc_curl.ps1",
+        "-SourceFile", "${file}",
+        "-OutputFile", "${workspaceFolder}\\process.puml"
+      ],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}
