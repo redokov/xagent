@@ -95,6 +95,7 @@ async def generate_and_refine(
             content = await call_model(current_model, messages)
         except Exception as e:
             print(f"[AGENT] Model call failed: {e}", flush=True)
+            # Если локальная модель недоступна, эскалируем
             if current_model.startswith("llama/"):
                 current_model = config["roles"]["cloud"]["cheap"]
                 print(f"[AGENT] Escalating to {current_model}", flush=True)
@@ -102,7 +103,7 @@ async def generate_and_refine(
             else:
                 raise
 
-        # Пропустить валидацию, если нет валидатора
+        # Пропускаем валидацию, если нет валидатора
         val_func = validator.VALIDATORS.get(artifact_type)
         if val_func is None:
             print("[AGENT] No validator for this artifact type, returning as is.", flush=True)
@@ -126,12 +127,14 @@ async def generate_and_refine(
             messages.append({"role": "assistant", "content": content})
             messages.append(correction_prompt)
         else:
+            # Последняя попытка: если локальная модель не справилась, эскалируем
             if current_model.startswith("llama/"):
                 current_model = config["roles"]["cloud"]["cheap"]
                 print(f"[AGENT] Local failed, escalating to {current_model}", flush=True)
-                messages = [messages[0]]  # сбрасываем до исходного запроса
+                messages = [messages[0]]  # сброс до исходного запроса
                 continue
             print("[AGENT] Max attempts exhausted, returning last result.", flush=True)
             return content, current_model
 
+    # Если цикл завершился (теоретически не должен), возвращаем что есть
     return content, current_model
