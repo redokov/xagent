@@ -25,7 +25,11 @@
 			</Synonym>
 			<Comment/>
 			<Type>
-				<v8:Type>String(0) | multiline</v8:Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
 			</Type>
 			<UseStandardCommands>true</UseStandardCommands>
 			<DefaultForm/>
@@ -37,6 +41,8 @@
 			<ToolTip/>
 			<MarkNegatives>false</MarkNegatives>
 			<Mask/>
+			<MultiLine>true</MultiLine>
+			<ExtendedEdit>false</ExtendedEdit>
 			<MultiLine>false</MultiLine>
 			<ExtendedEdit>false</ExtendedEdit>
 			<MinValue xsi:nil="true"/>
