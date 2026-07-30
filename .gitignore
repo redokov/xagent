@@ -1,0 +1,7 @@
+src/cf/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.v8-project.json.user
