@@ -70,6 +70,7 @@
 			<CommonModule>НейроРезюмеСервер</CommonModule>
 			<EventSubscription>НейроРезюмеПередЗаписьюСогласования</EventSubscription>
 			<InformationRegister>НейроРезюмеСогласования</InformationRegister>
+			<Constant>НейроРезюмеNeuronirURL</Constant>
 			<Constant>НейроРезюмеOpenAIURL</Constant>
 			<Constant>НейроРезюмеOpenAIModel</Constant>
 			<Constant>НейроРезюмеOpenAIKey</Constant>

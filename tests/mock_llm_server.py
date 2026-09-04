@@ -1,0 +1,80 @@
+"""Минимальный OpenAI-совместимый мок-сервер для тестов 1С-расширения.
+
+Эмулирует POST /v1/chat/completions — возвращает фиксированное резюме.
+Слушает на 127.0.0.1:11434.
+"""
+import json
+import sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
+
+HOST = "127.0.0.1"
+PORT = 11434
+
+SUMMARY = (
+    "Изменения в документе: обновлены сумма и условия договора. "
+    "Добавлен пункт 5 о штрафе 10% за просрочку. "
+    "Срок исполнения увеличен до 30 календарных дней."
+)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, fmt, *args):
+        sys.stderr.write(f"[mock-llm] {fmt % args}\n")
+
+    def do_GET(self):
+        if self.path == "/api/tags":
+            body = json.dumps({"models": [{"name": "mock-model"}]}).encode()
+        else:
+            body = b'{"ok": true}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        raw = self.rfile.read(length) if length else b"{}"
+        try:
+            req = json.loads(raw)
+        except Exception:
+            req = {}
+        model = req.get("model", "mock-model")
+
+        if self.path == "/v1/chat/completions":
+            response = {
+                "id": "chatcmpl-mock",
+                "object": "chat.completion",
+                "created": 1720000000,
+                "model": model,
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {"role": "assistant", "content": SUMMARY},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {"prompt_tokens": 100, "completion_tokens": 60, "total_tokens": 160},
+            }
+            code = 200
+        else:
+            response = {"error": {"message": "Not found", "type": "invalid_request_error"}}
+            code = 404
+
+        body = json.dumps(response, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write(body)
+        self.close_connection = True
+
+
+if __name__ == "__main__":
+    server = HTTPServer((HOST, PORT), Handler)
+    print(f"Mock OpenAI-compatible API on http://{HOST}:{PORT}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.shutdown()

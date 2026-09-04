@@ -5,3 +5,8 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .v8-project.json.user
+
+# local config / runtime artifacts
+dev.env
+.dev.env
+tests/logs/

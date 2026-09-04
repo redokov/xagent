@@ -4,7 +4,7 @@
   "КаталогПоискаВерсииПлатформы": "C:\\Program Files\\1cv8",
   "СтрокаПодключенияКБазе": "ENTERPRISE /S \"localhost\\dev_neirodoc_x\" /N \"Администратор\" /P \"\"",
   "ПутьКVanessaAutomation": "C:\\Program Files\\OneScript\\lib\\vanessa-automation-single\\vanessa-automation-single.epf",
-  "КаталогФич": "C:\\MyProjects\\1cDevTry\\tests\\features\\01-basic-docx.feature",
+  "КаталогФич": "C:/MyProjects/1cDevTry/tests/features",
   "КаталогиБиблиотек": [],
   "КлиентыТестирования": [
     {
