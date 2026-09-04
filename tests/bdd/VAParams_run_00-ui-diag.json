@@ -1,0 +1,27 @@
+{
+  "ИмяСборки": "neurodoc 00-ui-diag.feature",
+  "ВерсияПлатформы": "8.5.4",
+  "КаталогПоискаВерсииПлатформы": "C:\\Program Files\\1cv8",
+  "СтрокаПодключенияКБазе": "ENTERPRISE /S \"localhost\\dev_neirodoc_x\" /N \"Администратор\" /P \"\"",
+  "ПутьКVanessaAutomation": "C:\\Program Files\\OneScript\\lib\\vanessa-automation-single\\vanessa-automation-single.epf",
+  "КаталогФич": "C:/MyProjects/1cDevTry/tests/features/00-ui-diag.feature",
+  "КаталогиБиблиотек": [],
+  "КлиентыТестирования": [
+    {
+      "Имя": "Основной",
+      "ПутьКИнфобазе": "/S \"localhost\\dev_neirodoc_x\" /N \"Администратор\" /P \"\"",
+      "ДопПараметры": "/DisableStartupMessages /DisableStartupDialogs",
+      "ТипКлиента": "Тонкий",
+      "ИмяКомпьютера": "localhost",
+      "ПортЗапускаТестКлиента": "1538"
+    }
+  ],
+  "ВыполнитьСценарии": "Истина",
+  "ЗавершитьРаботуСистемы": "Истина",
+  "ЗакрытьTestClientПослеЗапускаСценариев": "Истина",
+  "ДелатьЛогВыполненияСценариевВТекстовыйФайл": "Истина",
+  "ИмяФайлаЛогВыполненияСценариев": "C:/MyProjects/1cDevTry/tests/logs/va_run_00-ui-diag_20260904T213323.log",
+  "ВыгружатьСтатусВыполненияСценариевВФайл": "Истина",
+  "ПутьКФайлуДляВыгрузкиСтатусаВыполненияСценариев": "C:/MyProjects/1cDevTry/tests/logs/va_status_00-ui-diag_20260904T213323.log",
+  "ТаймаутЗапуска1С": "120"
+}
