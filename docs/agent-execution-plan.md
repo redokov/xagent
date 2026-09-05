@@ -86,6 +86,18 @@
 |------|-------|--------|-----|
 | 4.1 | `general-purpose` | Git commit с осмысленным сообщением, ссылками на issues/таски | `docs/tasks/task-12-commit.md` |
 
+### Фаза 5. Пост-E2E (после задачи 14: полный multi-участник E2E — VERDICT: PASS)
+
+Порядок: 15 → 16 → 17; 18 независимо (можно параллельно с 17); 19 по желанию после 17.
+
+| Шаг | Агент | Задача | ТЗ |
+|------|-------|--------|-----|
+| 5.1 | `general-purpose` | Естественная постановка в очередь: почему подписка BeforeWrite не ставит задачи при старте | `docs/tasks/task-15-subscription-queue.md` |
+| 5.2 | `general-purpose` | Git commit итогов T14/T15 | `docs/tasks/task-16-commit.md` |
+| 5.3 | `vanessa-author`/`general-purpose` | Санация фич 01–06 + сводный прогон (F04/F06) | `docs/tasks/task-17-features-suite.md` |
+| 5.4 | `general-purpose` | Моки: старт/стоп-скрипты + совместимость пути с реальным neuronir | `docs/tasks/task-18-mocks-infra.md` |
+| 5.5 | `vanessa-author` | UT-01..UT-11 из test-plan.md §2 | `docs/tasks/task-19-unit-tests.md` |
+
 ## Шаблон ТЗ для агента
 
 Каждое ТЗ — 1-3 КБ, формат:
@@ -331,3 +343,17 @@ They are deferred to the next session.
 10. **Cyrillic index math error: index 16 = р lowercase (U+0440)**, not Р
     uppercase. Easy to confuse when building "Нейро" sequences. Inline
     literals with byte-verify are more reliable than index math.
+
+11. **BP write events carry РежимЗаписи = Неопределено.** Business processes
+    have no posting; typical DO signs BP BeforeWrite subscriptions as
+    (Источник, Отказ). Guard `РежимЗаписи <> РежимЗаписиДокумента.Запись`
+    rejects EVERY BP write (T15 root cause — proven by ЖР: Строка(РежимЗаписи)
+    empty in 100% calls). Soften with `РежимЗаписи <> Неопределено`.
+
+12. **ЖР text is the 5TH param of ЗаписьЖурналаРегистрации** (Метаданные is
+    3rd, Данные 4th). Passing text as 3rd param silently drops it — event
+    records appear with EMPTY comment (cost T15 a diagnostic cycle). Read ЖР
+    via ВыгрузитьЖурналРегистрации (filter structure keys: ДатаНачала +
+    Событие=массив) + scripts/jrn_summary.py; parse by record boundaries
+    `<v8e:Event><v8e:Level>` — both record wrapper and event name are
+    `<v8e:Event>` tags.

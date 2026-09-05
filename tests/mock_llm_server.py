@@ -1,20 +1,21 @@
 """Минимальный OpenAI-совместимый мок-сервер для тестов 1С-расширения.
 
-Эмулирует POST /v1/chat/completions — возвращает фиксированное резюме.
+Эмулирует POST /v1/chat/completions — возвращает резюме вида
+"протокол изменений <дата-время ISO с секундами>" (текущее время на каждый запрос).
 Слушает на 127.0.0.1:11434.
 """
 import json
 import sys
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HOST = "127.0.0.1"
 PORT = 11434
 
-SUMMARY = (
-    "Изменения в документе: обновлены сумма и условия договора. "
-    "Добавлен пункт 5 о штрафе 10% за просрочку. "
-    "Срок исполнения увеличен до 30 календарных дней."
-)
+
+def summary():
+    # "API разработанного сервиса": детерминированный префикс + текущая дата-время.
+    return "протокол изменений " + datetime.now().isoformat(timespec="seconds")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -50,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
                 "choices": [
                     {
                         "index": 0,
-                        "message": {"role": "assistant", "content": SUMMARY},
+                        "message": {"role": "assistant", "content": summary()},
                         "finish_reason": "stop",
                     }
                 ],
