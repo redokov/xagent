@@ -98,6 +98,16 @@
 | 5.4 | `general-purpose` | Моки: старт/стоп-скрипты + совместимость пути с реальным neuronir | `docs/tasks/task-18-mocks-infra.md` |
 | 5.5 | `vanessa-author` | UT-01..UT-11 из test-plan.md §2 | `docs/tasks/task-19-unit-tests.md` |
 
+### Фаза 6. UI-канон E2E (сценарные тесты в режиме агента тестирования, БЕЗ серверного кода)
+
+Порядок строго последовательный: 21 → 22 → 23. Все требуют GUI (TestClient) — PRE-FLIGHT вопрос об интерактивной сессии.
+
+| Шаг | Агент | Задача | ТЗ |
+|------|-------|--------|-----|
+| 6.1 | `general-purpose` | UI-создание и старт согласования (2 исполнителя + .docx) только шагами TestClient | `docs/tasks/task-21-ui-e2e-create.md` |
+| 6.2 | `general-purpose` | UI-верификация резюме (COMPLETED → «📋 Нейро-резюме…» в UI) + полный UI-E2E multi | `docs/tasks/task-22-ui-e2e-verify.md` |
+| 6.3 | `general-purpose` | Тираж UI-канона, санация, сводный прогон, коммит T15–T23 | `docs/tasks/task-23-ui-suite-commit.md` |
+
 ## Шаблон ТЗ для агента
 
 Каждое ТЗ — 1-3 КБ, формат:
