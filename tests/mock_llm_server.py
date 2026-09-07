@@ -5,12 +5,17 @@
 Слушает на 127.0.0.1:11434.
 """
 import json
+import os
 import sys
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 HOST = "127.0.0.1"
-PORT = 11434
+# MOCK_LLM_PORT — порт экземпляра (по умолчанию 11434; второй экземпляр для
+# теста ошибки LLM можно поднять на 11499, не трогая здоровый мок).
+# MOCK_LLM_FAIL=1 — режим ошибки: POST /v1/chat/completions отвечает HTTP 500.
+PORT = int(os.environ.get("MOCK_LLM_PORT", "11434"))
+FAIL_MODE = os.environ.get("MOCK_LLM_FAIL", "") == "1"
 
 
 def summary():
@@ -42,7 +47,11 @@ class Handler(BaseHTTPRequestHandler):
             req = {}
         model = req.get("model", "mock-model")
 
-        if self.path == "/v1/chat/completions":
+        if FAIL_MODE:
+            response = {"error": {"message": "mock LLM forced failure (MOCK_LLM_FAIL=1)",
+                                  "type": "server_error"}}
+            code = 500
+        elif self.path == "/v1/chat/completions":
             response = {
                 "id": "chatcmpl-mock",
                 "object": "chat.completion",
