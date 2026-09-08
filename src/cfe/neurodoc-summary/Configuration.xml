@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.22">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.22">
 	<Configuration uuid="d2740209-c293-4a6f-93de-6f5efb15ad44">
 		<InternalInfo>
 			<xr:ContainedObject>
@@ -40,9 +40,18 @@
 					<v8:content>Нейро-резюме согласования</v8:content>
 				</v8:item>
 			</Synonym>
-			<Comment />
+			<Comment/>
 			<ConfigurationExtensionPurpose>AddOn</ConfigurationExtensionPurpose>
+			<ActionOnConfigurationObjectMissing>Auto</ActionOnConfigurationObjectMissing>
 			<KeepMappingToExtendedConfigurationObjectsByIDs>true</KeepMappingToExtendedConfigurationObjectsByIDs>
+			<DefaultExtensionPropertyCheckAction>Warning</DefaultExtensionPropertyCheckAction>
+			<TypeReductionByConfigurationExtensionMode>TransformValues</TypeReductionByConfigurationExtensionMode>
+			<ActionOnExtendedConfigurationObjectsMissing>
+				<xr:AdoptedObject>Warning</xr:AdoptedObject>
+				<xr:NotifiedObject>Warning</xr:NotifiedObject>
+				<xr:CheckedObject>Error</xr:CheckedObject>
+				<xr:ExtendedObject>Error</xr:ExtendedObject>
+			</ActionOnExtendedConfigurationObjectsMissing>
 			<NamePrefix>НейроРезюмеСогласования_</NamePrefix>
 			<ConfigurationExtensionCompatibilityMode>Version8_3_27</ConfigurationExtensionCompatibilityMode>
 			<DefaultRunMode>ManagedApplication</DefaultRunMode>
@@ -53,28 +62,31 @@
 			<DefaultRoles>
 				<xr:Item xsi:type="xr:MDObjectRef">Role.НейроРезюмеСогласования_ОсновнаяРоль</xr:Item>
 			</DefaultRoles>
-			<Vendor></Vendor>
-			<Version></Version>
+			<Vendor/>
+			<Version/>
+			<Caption/>
+			<ShortCaption/>
 			<DefaultLanguage>Language.Русский</DefaultLanguage>
-			<BriefInformation />
-			<DetailedInformation />
-			<Copyright />
-			<VendorInformationAddress />
-			<ConfigurationInformationAddress />
+			<BriefInformation/>
+			<DetailedInformation/>
+			<Copyright/>
+			<VendorInformationAddress/>
+			<ConfigurationInformationAddress/>
 			<InterfaceCompatibilityMode>Taxi</InterfaceCompatibilityMode>
 		</Properties>
 		<ChildObjects>
 			<Language>Русский</Language>
 			<Role>НейроРезюмеСогласования_ОсновнаяРоль</Role>
-			<BusinessProcess>Согласование</BusinessProcess>
 			<CommonModule>НейроРезюмеСервер</CommonModule>
 			<EventSubscription>НейроРезюмеПередЗаписьюСогласования</EventSubscription>
-			<InformationRegister>НейроРезюмеСогласования</InformationRegister>
+			<ScheduledJob>НейроРезюмеОбработкаОчереди</ScheduledJob>
 			<Constant>НейроРезюмеNeuronirURL</Constant>
 			<Constant>НейроРезюмеOpenAIURL</Constant>
 			<Constant>НейроРезюмеOpenAIModel</Constant>
 			<Constant>НейроРезюмеOpenAIKey</Constant>
 			<Constant>НейроРезюмеPromptTemplate</Constant>
+			<InformationRegister>НейроРезюмеСогласования</InformationRegister>
+			<BusinessProcess>Согласование</BusinessProcess>
 		</ChildObjects>
 	</Configuration>
 </MetaDataObject>
