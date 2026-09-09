@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.22">
+	<ConfigVersions>
+		<Metadata name="BusinessProcess.Согласование" id="d367c15e-0f7f-48ee-80fa-e8dfb09d6471" configVersion="0ac1be7c6ddb6bac58f4dab6f5678dffa28f3b02"/>
+		<Metadata name="BusinessProcess.Согласование.ObjectModule" id="d367c15e-0f7f-48ee-80fa-e8dfb09d6471.6" configVersion="a4cef29bac391de98259aaefdbe4ca4d34ed903e"/>
+		<Metadata name="CommonModule.НейроРезюмеСервер" id="08eb3105-7bad-4d1e-a127-52ce667df00d" configVersion="a57e41596abe2a9fb1ee51ad2cde7f23420fa60f"/>
+		<Metadata name="CommonModule.НейроРезюмеСервер.Module" id="08eb3105-7bad-4d1e-a127-52ce667df00d.0" configVersion="05201c48aff75a8c28243a73548290b18bbf2a0c"/>
+		<Metadata name="Configuration.НейроРезюмеСогласования" id="d2740209-c293-4a6f-93de-6f5efb15ad44" configVersion="c6f83313026ec4cb8ff1fb74dff5bd438e726c43"/>
+		<Metadata name="Constant.НейроРезюмеNeuronirURL" id="c9f9f12a-3b0b-441d-a608-a046090b609b" configVersion="b4a48f12ebf41fa45fb3b13f3ca9045d1c564c56"/>
+		<Metadata name="Constant.НейроРезюмеNeuronirURL.ManagerModule" id="c9f9f12a-3b0b-441d-a608-a046090b609b.1" configVersion="17a4a23796a0d75f21474fb03c323fbc2beb5762"/>
+		<Metadata name="Constant.НейроРезюмеNeuronirURL.ValueManagerModule" id="c9f9f12a-3b0b-441d-a608-a046090b609b.0" configVersion="57e729f94c2b467bb711c6a6409cf3418f9b8768"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIKey" id="7b917d42-fa5a-43a4-a3e8-52af44e81717" configVersion="e819fc676dd4c427817675c8717f2cd0b671a9dd"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIKey.ManagerModule" id="7b917d42-fa5a-43a4-a3e8-52af44e81717.1" configVersion="9a56ac781bbcf40f0d45ba1093a9c3a382ef0ec3"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIKey.ValueManagerModule" id="7b917d42-fa5a-43a4-a3e8-52af44e81717.0" configVersion="91e259564a4f506366d6a1ec2c39b6f3ee71a955"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIModel" id="0129c6b2-8eb2-4619-922c-a36072928a02" configVersion="7514cb376d8eb56398f56e294dcbf40189526ad4"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIModel.ManagerModule" id="0129c6b2-8eb2-4619-922c-a36072928a02.1" configVersion="17a4a23796a0d75f21474fb03c323fbc2beb5762"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIModel.ValueManagerModule" id="0129c6b2-8eb2-4619-922c-a36072928a02.0" configVersion="e85551feaa59c52f393e8839eade046bc34cbc66"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIURL" id="5e929d3a-36c3-47fc-aaf8-ee2815efb9ca" configVersion="da87ab3af82bbd2fc0223770b9bc6f831cb91f12"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIURL.ManagerModule" id="5e929d3a-36c3-47fc-aaf8-ee2815efb9ca.1" configVersion="17a4a23796a0d75f21474fb03c323fbc2beb5762"/>
+		<Metadata name="Constant.НейроРезюмеOpenAIURL.ValueManagerModule" id="5e929d3a-36c3-47fc-aaf8-ee2815efb9ca.0" configVersion="57e729f94c2b467bb711c6a6409cf3418f9b8768"/>
+		<Metadata name="Constant.НейроРезюмеPromptTemplate" id="2d7154d7-b1ed-4e96-8f8a-77fb7e14439a" configVersion="bf501437c5fae0eaab889b25bdf501728f4021ae"/>
+		<Metadata name="Constant.НейроРезюмеPromptTemplate.ManagerModule" id="2d7154d7-b1ed-4e96-8f8a-77fb7e14439a.1" configVersion="9a56ac781bbcf40f0d45ba1093a9c3a382ef0ec3"/>
+		<Metadata name="Constant.НейроРезюмеPromptTemplate.ValueManagerModule" id="2d7154d7-b1ed-4e96-8f8a-77fb7e14439a.0" configVersion="0786946748b4117a8cc3a4f187939e52f1e1571c"/>
+		<Metadata name="EventSubscription.НейроРезюмеПередЗаписьюСогласования" id="8f6aab69-a452-4de1-913d-5e90d8dec1aa" configVersion="5bee84f6e3a7fab261828a4a2492565cc35805be"/>
+		<Metadata name="InformationRegister.НейроРезюмеСогласования" id="81b6646a-2d22-4438-9c90-15eea7dc5a2a" configVersion="9231339151ae2ee447ae7b1e12fa713304d1369d">
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.СтатусОбработки" id="07d4b75d-919e-4137-8b89-7e5331194d69"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.ДатаФормирования" id="2da1e7f5-e6c8-4858-8f14-5406b86e9318"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.ИсходныйФайл" id="4ff35a77-d507-46f2-891d-7ae5ecd19539"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.ПредыдущаяВерсия" id="6ab06703-417d-4789-ae30-80fc3dea354a"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Resource.РезюмеИзменений" id="c28c958a-3b72-4b5d-b8e9-22d11e93ee33"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Resource.Ошибка" id="c3b9f1b1-2d5b-4d11-9b3c-9f3a4f8a2a01"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.ДатаПоследнейОбработки" id="d41fcf13-e8a1-459f-9f28-17c5a4ab88eb"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Dimension.ЗадачаСогласования" id="d42d8114-58b1-468d-8474-94aa60759abc"/>
+			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.ПопытокОбработки" id="ecb63014-5eea-4dc4-9946-9cba4ffa2593"/>
+		</Metadata>
+		<Metadata name="InformationRegister.НейроРезюмеСогласования.RecordSetModule" id="81b6646a-2d22-4438-9c90-15eea7dc5a2a.1" configVersion="363818f633409468dbc98fcd0e4bdee053b81be9"/>
+		<Metadata name="Language.Русский" id="bea7973e-3672-40d8-a110-39ee4ba07b04" configVersion="5cf6b9564d6d9c4a8621cf2c4de35fe536955165"/>
+		<Metadata name="Role.НейроРезюмеСогласования_ОсновнаяРоль" id="4e520c00-7e20-4de0-b9eb-a5d90d718975" configVersion="ba1fd9c2b2f7c277066a8eed5894bc9faea2ad3e"/>
+		<Metadata name="ScheduledJob.НейроРезюмеОбработкаОчереди" id="a3d3a635-a7f8-444d-9e12-6791a4fd9b88" configVersion="323ca5c17b61fb553247b26037e4d1d0c52b000a"/>
+		<Metadata name="ScheduledJob.НейроРезюмеОбработкаОчереди.Schedule" id="a3d3a635-a7f8-444d-9e12-6791a4fd9b88.0" configVersion="6f903856c51928cf8585fa60d191835095ce25fc"/>
+		<Metadata name="Subsystem.НейроРезюмеСогласования" id="f76fd3b7-4fb0-4ef7-b9b3-22343033d593" configVersion="496a8d730cbbadf4c404e046d29e81c4fdc914cb"/>
+	</ConfigVersions>
+</ConfigDumpInfo>

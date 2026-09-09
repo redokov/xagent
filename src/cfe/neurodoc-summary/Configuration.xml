@@ -76,6 +76,7 @@
 		</Properties>
 		<ChildObjects>
 			<Language>Русский</Language>
+			<Subsystem>НейроРезюмеСогласования</Subsystem>
 			<Role>НейроРезюмеСогласования_ОсновнаяРоль</Role>
 			<CommonModule>НейроРезюмеСервер</CommonModule>
 			<EventSubscription>НейроРезюмеПередЗаписьюСогласования</EventSubscription>

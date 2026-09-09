@@ -35,9 +35,44 @@
 │       ├── ScheduledJobs/            # Фоновая обработка
 │       └── BusinessProcesses/        # Патч уведомлений
 ├── docs/
-│   └── architecture.md               # Архитектура
+│   ├── architecture.md               # Архитектура
+│   ├── env-facts.md                  # Кэш фактов среды (база, РЗ, уведомления)
+│   └── agent-execution-plan.md       # План работ и статусы фаз
+├── tests/
+│   ├── features/                     # E2E (сервер), UI-фичи, UT
+│   └── run_vanessa.py                # Раннер Vanessa (TestManager)
+├── scripts/
+│   ├── run_all.py                    # Полный регресс одной командой
+│   ├── run_snippet.py                # Прогон BSL-сниппета одной командой
+│   ├── run_ui_probe.py               # UI-пробник (клиенты остаются открытыми)
+│   ├── start_mocks.py                # Моки LLM (11434) + neuronir (8004)
+│   └── snippets/                     # Переиспользуемые BSL-сниппеты
 └── README.md
 ```
+
+## Статус (2026-09-09)
+
+Расширение загружено, полный регресс PASS (15/15: E2E 01–06, UT 10-ut-*, UI 5 фич).
+
+- **Продукт**: резюме изменений в уведомлении о выполненной задаче согласования
+  (автор получает уведомление с блоком «📋 Нейро-резюме»); раздел **«Нейро-резюме» →
+  «Резюме согласований»** в командном интерфейсе — все резюме с датами и статусами
+  (виден пользователям с полными правами; роль расширения пока без прав).
+- **Тесты**: серверный регресс headless (нужны моки), UI-канон только шагами
+  TestClient, включая двухклиентный сценарий (автор + исполнитель) — см.
+  `docs/vanessa-mastery-plan.md`, «UI-канон 2».
+
+## Запуск тестов
+
+```bash
+python scripts/start_mocks.py          # поднять моки LLM/neuronir
+python scripts/run_all.py              # полный регресс (сервер + UI, ~20 мин)
+python scripts/run_all.py --suite server   # только серверный (headless, ~3 мин)
+python tests/run_vanessa.py --feature 01-basic-docx   # одна фича
+```
+
+Вердикт прогона — только по `tests/logs/va_1c_*.log` через
+`scripts/parse_va_results.py` (exit-код процесса 1С всегда 0).
 
 ## Настройка
 

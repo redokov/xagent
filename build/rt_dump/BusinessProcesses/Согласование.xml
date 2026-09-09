@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.22">
+	<BusinessProcess uuid="d367c15e-0f7f-48ee-80fa-e8dfb09d6471">
+		<InternalInfo>
+			<xr:GeneratedType name="BusinessProcessObject.Согласование" category="Object">
+				<xr:TypeId>e62991e8-2008-445b-a876-630a0be407ab</xr:TypeId>
+				<xr:ValueId>1dddb489-37af-44ac-bec8-884f25f35cf4</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessRef.Согласование" category="Ref">
+				<xr:TypeId>ee2c7bb4-7e27-4297-ade4-0494e07c2147</xr:TypeId>
+				<xr:ValueId>7cb78791-c73c-4637-a415-16551302bd36</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessSelection.Согласование" category="Selection">
+				<xr:TypeId>242f5c76-ead2-4fd6-9ee5-9f703e8d9268</xr:TypeId>
+				<xr:ValueId>82ab80cc-81d8-43ea-af70-fa0a497ce194</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessList.Согласование" category="List">
+				<xr:TypeId>a9d0e48f-4c9b-498c-80c0-a6e9c774120d</xr:TypeId>
+				<xr:ValueId>4e8882df-a9e0-445a-9226-cafce7000d2f</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessManager.Согласование" category="Manager">
+				<xr:TypeId>d2e76352-6d5e-4422-8de4-c6d3a816df56</xr:TypeId>
+				<xr:ValueId>1d616407-df7e-45c8-bc1f-cc7784b899ae</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="BusinessProcessRoutePointRef.Согласование" category="RoutePointRef">
+				<xr:TypeId>1a8d6d2b-d737-4dd7-b1d8-deb2955d2feb</xr:TypeId>
+				<xr:ValueId>1cad8b6c-bc66-4dd7-8ad6-e4c632b1a620</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:PropertyState>
+				<xr:Property>ObjectModule</xr:Property>
+				<xr:State>Extended</xr:State>
+			</xr:PropertyState>
+		</InternalInfo>
+		<Properties>
+			<ObjectBelonging>Adopted</ObjectBelonging>
+			<Name>Согласование</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Согласование</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment/>
+			<ExtendedConfigurationObject>efd06081-12d1-4734-9015-bff31c9f7966</ExtendedConfigurationObject>
+			<ActionOnConfigurationObjectMissing>Auto</ActionOnConfigurationObjectMissing>
+		</Properties>
+		<ChildObjects/>
+	</BusinessProcess>
+</MetaDataObject>
