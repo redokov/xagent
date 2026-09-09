@@ -36,6 +36,7 @@
 		<Metadata name="InformationRegister.НейроРезюмеСогласования.RecordSetModule" id="81b6646a-2d22-4438-9c90-15eea7dc5a2a.1" configVersion="fc187a67a7d03c6d3668ad1d76290d0f9e632b6c"/>
 		<Metadata name="Language.Русский" id="bea7973e-3672-40d8-a110-39ee4ba07b04" configVersion="5cf6b9564d6d9c4a8621cf2c4de35fe536955165"/>
 		<Metadata name="Role.НейроРезюмеСогласования_ОсновнаяРоль" id="4e520c00-7e20-4de0-b9eb-a5d90d718975" configVersion="ba1fd9c2b2f7c277066a8eed5894bc9faea2ad3e"/>
+		<Metadata name="Role.НейроРезюмеСогласования_ОсновнаяРоль.Rights" id="4e520c00-7e20-4de0-b9eb-a5d90d718975.0" configVersion="e8b094ce22590c87be9e111a15df276ab9fb2ed7"/>
 		<Metadata name="ScheduledJob.НейроРезюмеОбработкаОчереди" id="a3d3a635-a7f8-444d-9e12-6791a4fd9b88" configVersion="323ca5c17b61fb553247b26037e4d1d0c52b000a"/>
 		<Metadata name="ScheduledJob.НейроРезюмеОбработкаОчереди.Schedule" id="a3d3a635-a7f8-444d-9e12-6791a4fd9b88.0" configVersion="62e5fccecca48e928446e12c0f6d391a8292b5ca"/>
 	</ConfigVersions>
