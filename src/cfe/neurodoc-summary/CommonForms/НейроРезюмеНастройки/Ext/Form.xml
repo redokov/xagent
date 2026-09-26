@@ -1,0 +1,236 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.22">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Настройки нейро-резюме</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<CommandBarLocation>Bottom</CommandBarLocation>
+	<ShowCommandBar>true</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<HorizontalAlign>Right</HorizontalAlign>
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="SaveButton" id="26">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<GroupHorizontalAlign>Right</GroupHorizontalAlign>
+				<CommandName>Form.Command.Сохранить</CommandName>
+				<ButtonImportance>Main</ButtonImportance>
+				<ExtendedTooltip name="SaveButtonExtendedTooltip" id="27"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="GroupCommon" id="1">
+			<Group>Vertical</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="GroupCommonExtendedTooltip" id="2"/>
+			<ChildItems>
+				<Pages name="FormPages" id="3">
+					<EnableContentChange>true</EnableContentChange>
+					<PagesRepresentation>TabsOnTop</PagesRepresentation>
+					<ExtendedTooltip name="FormPagesExtendedTooltip" id="4"/>
+					<ChildItems>
+						<Page name="PageNeuronir" id="5">
+							<EnableContentChange>true</EnableContentChange>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сервис Neuronir</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="PageNeuronirExtendedTooltip" id="6"/>
+							<ChildItems>
+								<InputField name="NeuronirURLInput" id="7">
+									<DataPath>NeuronirURL</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>URL сервиса Neuronir</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="NeuronirURLInputContextMenu" id="8"/>
+									<ExtendedTooltip name="NeuronirURLInputExtendedTooltip" id="9"/>
+								</InputField>
+							</ChildItems>
+						</Page>
+						<Page name="PageOpenAI" id="10">
+							<EnableContentChange>true</EnableContentChange>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Суммаризация OpenAI</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="PageOpenAIExtendedTooltip" id="11"/>
+							<ChildItems>
+								<InputField name="OpenAIURLInput" id="12">
+									<DataPath>OpenAIURL</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>URL OpenAI API</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="OpenAIURLInputContextMenu" id="13"/>
+									<ExtendedTooltip name="OpenAIURLInputExtendedTooltip" id="14"/>
+								</InputField>
+								<InputField name="OpenAIKeyInput" id="15">
+									<DataPath>OpenAIKey</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Ключ OpenAI API</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="OpenAIKeyInputContextMenu" id="16"/>
+									<ExtendedTooltip name="OpenAIKeyInputExtendedTooltip" id="17"/>
+								</InputField>
+								<InputField name="OpenAIModelInput" id="18">
+									<DataPath>OpenAIModel</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Модель OpenAI</v8:content>
+										</v8:item>
+									</Title>
+									<Width>30</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="OpenAIModelInputContextMenu" id="19"/>
+									<ExtendedTooltip name="OpenAIModelInputExtendedTooltip" id="20"/>
+								</InputField>
+							</ChildItems>
+						</Page>
+						<Page name="PagePrompt" id="21">
+							<EnableContentChange>true</EnableContentChange>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Промпт</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="PagePromptExtendedTooltip" id="22"/>
+							<ChildItems>
+								<InputField name="PromptTemplateInput" id="23">
+									<DataPath>PromptTemplate</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Шаблон промпта</v8:content>
+										</v8:item>
+									</Title>
+									<Width>60</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<Height>15</Height>
+									<ContextMenu name="PromptTemplateInputContextMenu" id="24"/>
+									<ExtendedTooltip name="PromptTemplateInputExtendedTooltip" id="25"/>
+								</InputField>
+							</ChildItems>
+						</Page>
+					</ChildItems>
+				</Pages>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="NeuronirURL" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>URL сервиса Neuronir</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="OpenAIURL" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>URL OpenAI API</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="OpenAIKey" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ OpenAI API</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="OpenAIModel" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Модель OpenAI</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="PromptTemplate" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Шаблон промпта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Сохранить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить</v8:content>
+				</v8:item>
+			</Title>
+			<Action>Сохранить</Action>
+		</Command>
+	</Commands>
+</Form>

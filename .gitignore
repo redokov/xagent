@@ -15,3 +15,8 @@ tests/logs/
 tests/bdd/VAParams_run_*.json
 .its-wiki/
 build/
+
+# local agent runtime
+.pi/
+# VA probe features
+tests/features/tmp-*

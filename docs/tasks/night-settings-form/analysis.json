@@ -1,0 +1,30 @@
+{
+  "constants": [
+    {"name": "НейроРезюмеNeuronirURL", "type": "String", "detail": "length 200, AllowedLength=Variable", "synonym": "URL сервиса neuronir"},
+    {"name": "НейроРезюмеOpenAIURL", "type": "String", "detail": "length 500, AllowedLength=Variable", "synonym": "URL OpenAI API"},
+    {"name": "НейроРезюмеOpenAIKey", "type": "String", "detail": "length 200, AllowedLength=Variable", "synonym": "Ключ OpenAI API"},
+    {"name": "НейроРезюмеOpenAIModel", "type": "String", "detail": "length 100, AllowedLength=Variable", "synonym": "Модель OpenAI для резюме"},
+    {"name": "НейроРезюмеPromptTemplate", "type": "String", "detail": "length 0 = строка неограниченной длины, AllowedLength=Variable", "synonym": "Шаблон промпта для резюме"}
+  ],
+  "read_points": [
+    {"file": "CommonModules/НейроРезюмеСервер/Ext/Module.bsl", "lines": "414", "constants": ["НейроРезюмеNeuronirURL"]},
+    {"file": "CommonModules/НейроРезюмеСервер/Ext/Module.bsl", "lines": "604-607", "constants": ["НейроРезюмеOpenAIURL", "НейроРезюмеOpenAIKey", "НейроРезюмеOpenAIModel", "НейроРезюмеPromptTemplate"]}
+  ],
+  "rights": {
+    "constants_covered": [],
+    "constants_missing": ["НейроРезюмеNeuronirURL", "НейроРезюмеOpenAIURL", "НейроРезюмеOpenAIKey", "НейроРезюмеOpenAIModel", "НейроРезюмеPromptTemplate"],
+    "form_rights_pattern": "Rights.xml (xmlns http://v8.1c.ru/8.2/roles, version 2.22) содержит один <object> для InformationRegister.НейроРезюмеСогласования (Read/Update/View/Edit=true). Добавить: <object><name>CommonForm.НейроРезюмеНастройки</name><right><name>View</name><value>true</value></right></object>. Для констант: <object><name>Constant.НейроРезюме...</name> с правами Read/Edit=true."
+  },
+  "configuration_xml": {
+    "child_objects": "ChildObjects (строка 77) содержит Language, Subsystem, Role, CommonModule, EventSubscription, ScheduledJob, 5x Constant, InformationRegister, BusinessProcess — как <Тэг>Имя</Тэг>. CommonForm нет. Вставить <CommonForm>НейроРезюмеНастройки</CommonForm> внутрь существующего ChildObjects (после CommonModule/до Constant).",
+    "template": "<CommonForm>НейроРезюмеНастройки</CommonForm>"
+  },
+  "configdumpinfo": {
+    "pattern": "ConfigDumpInfo.xml format=Hierarchical version 2.22. Каждая запись: <Metadata name=\"<Класс>.<Имя>\" id=\"<uuid объекта>\" configVersion=\"<40 hex}\">; форм-специфичные части (Form) — id=\"<uuid>.<n>\" (.0 для Form). Записи отсортированы по name. configVersion пересчитывается при загрузке.",
+    "needed": "1 запись: <Metadata name=\"CommonForm.НейроРезюмеНастройки\" id=\"<новый UUID формы>\" configVersion=\"<hash>\"/>."
+  },
+  "subsystem": {
+    "content_format": "Content содержит один <xr:Item xsi:type=\"xr:MDObjectRef\">InformationRegister.НейроРезюмеСогласования</xr:Item>. ChildObjects пустой.",
+    "template": "<xr:Item xsi:type=\"xr:MDObjectRef\">CommonForm.НейроРезюмеНастройки</xr:Item> — добавить внутри <Content>."
+  }
+}

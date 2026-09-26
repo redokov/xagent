@@ -16,6 +16,7 @@
 			<Explanation/>
 			<Picture/>
 			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.НейроРезюмеНастройки</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.НейроРезюмеСогласования</xr:Item>
 			</Content>
 		</Properties>

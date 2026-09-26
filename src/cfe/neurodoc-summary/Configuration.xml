@@ -86,6 +86,7 @@
 			<Constant>НейроРезюмеOpenAIModel</Constant>
 			<Constant>НейроРезюмеOpenAIKey</Constant>
 			<Constant>НейроРезюмеPromptTemplate</Constant>
+			<CommonForm>НейроРезюмеНастройки</CommonForm>
 			<InformationRegister>НейроРезюмеСогласования</InformationRegister>
 			<BusinessProcess>Согласование</BusinessProcess>
 		</ChildObjects>
