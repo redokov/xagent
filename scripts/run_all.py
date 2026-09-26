@@ -41,6 +41,7 @@ SERVER_FEATURES = [
     "10-ut-03-06-extract",
     "10-ut-07-09-previous-version",
     "10-ut-10-11-status",
+    "10-ut-settings",
 ]
 UI_FEATURES = [
     "00-ui-e2e",
@@ -48,6 +49,7 @@ UI_FEATURES = [
     "06-ui-basic-docx",
     "06-ui-no-file",
     "05-ui-e2e-multi",
+    "07-ui-settings",
 ]
 PORT_DEFAULT_MOCKS = (11434, 8004)
 PORT_FAIL_MOCK = 11499

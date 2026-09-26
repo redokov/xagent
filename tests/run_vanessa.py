@@ -56,7 +56,17 @@ def parse_conn(conn_str):
 def pick_feature(arg):
     if not arg:
         arg = "01-basic-docx"
-    p = arg if arg.endswith(".feature") else os.path.join(FEATURES_DIR, arg + ".feature")
+    if not arg.endswith(".feature"):
+        arg = os.path.join(FEATURES_DIR, arg + ".feature")
+    if not os.path.isabs(arg):
+        # VA в 1cv8c резолвит относительные пути не от cwd проекта - нормализуем
+        # до абсолютного, иначе "Ошибка доступа к файлу" при построении дерева шагов.
+        cand = os.path.abspath(arg)
+        if not os.path.isfile(cand):
+            cand = os.path.join(ROOT, arg)
+        arg = cand
+    arg = os.path.normpath(arg)
+    p = arg
     if not os.path.isfile(p):
         sys.stderr.write("Feature not found: %s\n" % p)
         sys.exit(2)
