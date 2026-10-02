@@ -99,19 +99,51 @@
 									<ContextMenu name="OpenAIKeyInputContextMenu" id="16"/>
 									<ExtendedTooltip name="OpenAIKeyInputExtendedTooltip" id="17"/>
 								</InputField>
-								<InputField name="OpenAIModelInput" id="18">
-									<DataPath>OpenAIModel</DataPath>
-									<Title>
-										<v8:item>
-											<v8:lang>ru</v8:lang>
-											<v8:content>Модель OpenAI</v8:content>
-										</v8:item>
-									</Title>
-									<Width>30</Width>
-									<AutoMaxWidth>false</AutoMaxWidth>
-									<ContextMenu name="OpenAIModelInputContextMenu" id="19"/>
-									<ExtendedTooltip name="OpenAIModelInputExtendedTooltip" id="20"/>
-								</InputField>
+								<UsualGroup name="GroupOpenAICheck" id="28">
+									<Group>Horizontal</Group>
+									<Representation>None</Representation>
+									<ShowTitle>false</ShowTitle>
+									<ExtendedTooltip name="GroupOpenAICheckExtendedTooltip" id="31"/>
+									<ChildItems>
+										<InputField name="OpenAIModelInput" id="18">
+											<DataPath>OpenAIModel</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Модель OpenAI</v8:content>
+												</v8:item>
+											</Title>
+											<Width>30</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="OpenAIModelInputContextMenu" id="19"/>
+											<ExtendedTooltip name="OpenAIModelInputExtendedTooltip" id="20"/>
+										</InputField>
+										<Button name="CheckConnectionButton" id="29">
+											<Type>UsualButton</Type>
+											<CommandName>Form.Command.ПроверитьПодключение</CommandName>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Проверить подключение</v8:content>
+												</v8:item>
+											</Title>
+											<ExtendedTooltip name="CheckConnectionButtonExtendedTooltip" id="32"/>
+										</Button>
+										<InputField name="ConnectionIndicator" id="30">
+											<DataPath>ИндикаторПодключения</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Индикатор подключения</v8:content>
+												</v8:item>
+											</Title>
+											<Width>60</Width>
+											<AutoMaxWidth>false</AutoMaxWidth>
+											<ContextMenu name="ConnectionIndicatorContextMenu" id="34"/>
+											<ExtendedTooltip name="ConnectionIndicatorExtendedTooltip" id="33"/>
+										</InputField>
+										</ChildItems>
+								</UsualGroup>
 							</ChildItems>
 						</Page>
 						<Page name="PagePrompt" id="21">
@@ -221,6 +253,21 @@
 				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ИндикаторПодключения" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Индикатор подключения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 	</Attributes>
 	<Commands>
 		<Command name="Сохранить" id="1">
@@ -232,5 +279,14 @@
 			</Title>
 			<Action>Сохранить</Action>
 		</Command>
-	</Commands>
+		<Command name="ПроверитьПодключение" id="2">
+		<Title>
+			<v8:item>
+				<v8:lang>ru</v8:lang>
+				<v8:content>Проверить подключение</v8:content>
+			</v8:item>
+		</Title>
+		<Action>ПроверитьПодключение</Action>
+	</Command>
+</Commands>
 </Form>

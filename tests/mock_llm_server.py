@@ -14,8 +14,16 @@ HOST = "127.0.0.1"
 # MOCK_LLM_PORT — порт экземпляра (по умолчанию 11434; второй экземпляр для
 # теста ошибки LLM можно поднять на 11499, не трогая здоровый мок).
 # MOCK_LLM_FAIL=1 — режим ошибки: POST /v1/chat/completions отвечает HTTP 500.
+# MOCK_LLM_REQUIRE_AUTH=1 — требовать заголовок "Authorization: Bearer ..." на POST:
+# без него отвечать HTTP 401 (тест неверного/пустого ключа).
 PORT = int(os.environ.get("MOCK_LLM_PORT", "11434"))
 FAIL_MODE = os.environ.get("MOCK_LLM_FAIL", "") == "1"
+# MOCK_LLM_REQUIRE_AUTH=1 — требовать заголовок "Authorization: Bearer ..." на POST:
+# без него отвечать HTTP 401 (тест неверного/пустого ключа).
+REQUIRE_AUTH = os.environ.get("MOCK_LLM_REQUIRE_AUTH", "") == "1"
+# MOCK_LLM_TOKEN — валидный токен при REQUIRE_AUTH=1: значение ПОСЛЕ "Bearer "
+# должно совпадать, иначе HTTP 401 (edge-таблица дизайна: ключ пустой/неверный -> 401).
+MOCK_LLM_TOKEN = os.environ.get("MOCK_LLM_TOKEN", "valid-token")
 
 
 def summary():
@@ -39,6 +47,22 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def do_POST(self):
+        if REQUIRE_AUTH:
+            auth = self.headers.get("Authorization", "")
+            token = auth[len("Bearer "):] if auth.startswith("Bearer ") else ""
+            if not auth.startswith("Bearer ") or token != MOCK_LLM_TOKEN:
+                body = json.dumps(
+                    {"error": {"message": "mock LLM: missing/invalid bearer token",
+                               "type": "invalid_request_error"}}
+                ).encode("utf-8")
+                self.send_response(401)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Connection", "close")
+                self.end_headers()
+                self.wfile.write(body)
+                self.close_connection = True
+                return
         length = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(length) if length else b"{}"
         try:

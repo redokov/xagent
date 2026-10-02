@@ -33,13 +33,38 @@ function Pick-Proc {
     if ($ProcId -gt 0) {
         return Get-Process -Id $ProcId -ErrorAction SilentlyContinue
     }
+    # The powershell that runs this script is spawned BY the TestManager
+    # (VA "команда системы" step). Exclude the parent pid, otherwise the
+    # pick can grab the TestManager window (it may start LATER than a
+    # reused TestClient and would win the by-StartTime sort).
+    $parentPid = (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").ParentProcessId
     $procs = Get-Process -Name $ProcName -ErrorAction SilentlyContinue |
-        Where-Object { $_.MainWindowHandle -ne 0 }
+        Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $parentPid }
     if (-not $procs) { return $null }
-    return ($procs | Sort-Object StartTime -ErrorAction SilentlyContinue | Select-Object -Last 1)
+    # Prefer the LARGEST window (the real client UI); tie-break by start time.
+    $scored = $procs | ForEach-Object {
+        $r = New-Object Win32Cap+RECT
+        [void][Win32Cap]::GetWindowRect([IntPtr]$_.MainWindowHandle, [ref]$r)
+        $w = $r.Right - $r.Left; $ht = $r.Bottom - $r.Top
+        if ($w -le 0 -or $ht -le 0) { $w = 0; $ht = 0 }
+        New-Object psobject -Property @{ Proc = $_; Area = ($w * $ht) }
+    }
+    $best = ($scored | Sort-Object -Property @{E='Area'; Desc=$true}, @{E={$_.Proc.StartTime}; Desc=$true} | Select-Object -First 1)
+    if ($best) { return $best.Proc }
+    return $null
 }
 
 $p = Pick-Proc
+
+# diagnostics: dump all 1cv8c windows (pid, size, title) for debugging pick
+$diag = "C:\MyProjects\1cDevTry\tests\logs\window_shot_diag.log"
+Get-Process -Name 1cv8c,1cv8 -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | ForEach-Object {
+    $r = New-Object Win32Cap+RECT
+    [void][Win32Cap]::GetWindowRect([IntPtr]$_.MainWindowHandle, [ref]$r)
+    $line = "{0} pid={1} {2}x{3} title='{4}'" -f (Get-Date -Format 'HH:mm:ss'), $_.Id, ($r.Right - $r.Left), ($r.Bottom - $r.Top), $_.MainWindowTitle
+    Add-Content -Path $diag -Value $line -Encoding UTF8
+}
+
 if (-not $p -or $p.MainWindowHandle -eq 0) {
     Write-Host "ERROR: no window for process '$ProcName' (pid=$ProcId). Is the client running?"
     exit 2

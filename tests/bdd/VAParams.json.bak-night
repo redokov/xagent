@@ -1,0 +1,27 @@
+{
+  "ИмяСборки": "neurodoc-summary E2E-01",
+  "ВерсияПлатформы": "8.5.4",
+  "КаталогПоискаВерсииПлатформы": "C:\\Program Files\\1cv8",
+  "СтрокаПодключенияКБазе": "ENTERPRISE /S \"localhost\\dev_neirodoc_x\" /N \"Администратор\" /P \"\"",
+  "ПутьКVanessaAutomation": "C:\\Program Files\\OneScript\\lib\\vanessa-automation-single\\vanessa-automation-single.epf",
+  "КаталогФич": "C:/MyProjects/1cDevTry/tests/features",
+  "КаталогиБиблиотек": [],
+  "КлиентыТестирования": [
+    {
+      "Имя": "Основной",
+      "ПутьКИнфобазе": "/S \"localhost\\dev_neirodoc_x\" /N \"Администратор\" /P \"\"",
+      "ДопПараметры": "/DisableStartupMessages /DisableStartupDialogs",
+      "ТипКлиента": "Тонкий",
+      "ИмяКомпьютера": "localhost",
+      "ПортЗапускаТестКлиента": "1538"
+    }
+  ],
+  "ВыполнитьСценарии": "Истина",
+  "ЗавершитьРаботуСистемы": "Истина",
+  "ЗакрытьTestClientПослеЗапускаСценариев": "Истина",
+  "ДелатьЛогВыполненияСценариевВТекстовыйФайл": "Истина",
+  "ИмяФайлаЛогВыполненияСценариев": "C:\\Users\\r.edokov\\AppData\\Local\\Temp\\va_run.log",
+  "ВыгружатьСтатусВыполненияСценариевВФайл": "Истина",
+  "ПутьКФайлуДляВыгрузкиСтатусаВыполненияСценариев": "C:\\Users\\r.edokov\\AppData\\Local\\Temp\\va_status.log",
+  "ТаймаутЗапуска1С": "120"
+}
