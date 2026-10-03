@@ -209,7 +209,7 @@
 - Вернуть список ошибок (если есть).
 
 ### task-08-load.md (~700 байт)
-- Команда: `powershell.exe -NoProfile -File C:/Users/r.edokov/.pi/agent/skills/db-load-xml/scripts/db-load-xml.ps1 -V8Path "C:\Program Files\1cv8\8.5.4.1683\bin" -InfoBaseServer "localhost" -InfoBaseRef "dev_neirodoc_x" -UserName "Администратор" -Password "" -ConfigDir "C:\MyProjects\1cDevTry\src\cfe\neurodoc-summary" -Mode Full -Extension "НейроРезюмеСогласования" -UpdateDB`
+- Команда: `powershell.exe -NoProfile -File C:/MyProjects/PiPack/skills/1c/db-load-xml/scripts/db-load-xml.ps1 -V8Path "C:\Program Files\1cv8\8.5.4.1683\bin" -InfoBaseServer "localhost" -InfoBaseRef "dev_neirodoc_x" -UserName "Администратор" -Password "" -ConfigDir "C:\MyProjects\1cDevTry\src\cfe\neurodoc-summary" -Mode Full -Extension "НейроРезюмеСогласования" -UpdateDB`
 - Если ошибка — НЕ исправлять. Вернуть полный лог для ведущего агента.
 
 ### task-09-vanessa.md (~1 КБ)

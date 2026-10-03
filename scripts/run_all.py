@@ -38,6 +38,7 @@ SERVER_FEATURES = [
     "05-llm-error",
     "06-large-file",
     "07-dedup",
+    "08-admin-email",
     "10-ut-01-02-queue",
     "10-ut-03-06-extract",
     "10-ut-07-09-previous-version",
@@ -54,6 +55,7 @@ UI_FEATURES = [
 ]
 PORT_DEFAULT_MOCKS = (11434, 8004)
 PORT_FAIL_MOCK = 11499
+PORT_SMTP_MOCK = 2525   # 08-admin-email (mock_smtp_server.py)
 PRE_SANITIZE_SNIPPET = "pre_sanitize"   # З26: санация отравы перед прогоном
 SANITIZE_MARKERS = ("PRESCAN_TESTNAMED_DOCS", "POISON_DELETED", "POISON_ERR",
                     "QUEUE_TOTAL", "SANITIZE_DELETED", "SANITIZE_KEPT",
@@ -145,6 +147,8 @@ def main():
     ap.add_argument("--timeout-ui", type=int, default=500)
     ap.add_argument("--timeout-multi", type=int, default=1500)
     ap.add_argument("--skip-failmock", action="store_true")
+    ap.add_argument("--skip-smtpmock", action="store_true",
+                    help="do not start/stop the 2525 SMTP mock (08-admin-email)")
     ap.add_argument("--skip-sanitize", action="store_true",
                     help="skip З26 pre-sanitize gate (debug only)")
     ap.add_argument("--timeout-snippet", type=int, default=600)
@@ -171,6 +175,18 @@ def main():
             time.sleep(2)
             print("FAIL-MOCK %d: %s" % (PORT_FAIL_MOCK,
                                         "OPEN" if port_open(PORT_FAIL_MOCK) else "FAILED TO START"))
+
+    smtpmock = None
+    if args.suite in ("all", "server") and not args.skip_smtpmock:
+        if port_open(PORT_SMTP_MOCK):
+            print("SMTP-MOCK %d: already open (assumed mock-smtp)" % PORT_SMTP_MOCK)
+        else:
+            smtpmock = run([sys.executable, os.path.join("tests", "mock_smtp_server.py")],
+                           timeout=None,
+                           env={"MOCK_SMTP_PORT": str(PORT_SMTP_MOCK)})
+            time.sleep(1)
+            print("SMTP-MOCK %d: %s" % (PORT_SMTP_MOCK,
+                                        "OPEN" if port_open(PORT_SMTP_MOCK) else "FAILED TO START"))
 
     results = []
     try:
@@ -206,6 +222,12 @@ def main():
             except OSError:
                 pass
             print("FAIL-MOCK %d stopped" % PORT_FAIL_MOCK)
+        if smtpmock is not None:
+            try:
+                smtpmock.kill()
+            except OSError:
+                pass
+            print("SMTP-MOCK %d stopped" % PORT_SMTP_MOCK)
 
     # 5. Summary.
     print("")
