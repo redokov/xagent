@@ -49,6 +49,6 @@
     И я жду закрытия окна 'Добавить файл' в течение 30 секунд
     # пауза: сразу после закрытия диалога MainWindowHandle ещё указывает
     # на закрывающийся файловый диалог (кадр 255x85 вместо карточки)
-    И пауза 3
+    И пауза 10
     И я выполняю команду системы "powershell -NoProfile -File C:\MyProjects\1cDevTry\scripts\window_shot.ps1 -Out C:\MyProjects\1cDevTry\docs\user-guide\img\process_card.png" и сохраняю результат в переменную "shot6"
     И я закрываю все окна клиентского приложения

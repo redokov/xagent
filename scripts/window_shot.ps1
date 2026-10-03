@@ -38,8 +38,16 @@ function Pick-Proc {
     # pick can grab the TestManager window (it may start LATER than a
     # reused TestClient and would win the by-StartTime sort).
     $parentPid = (Get-CimInstance Win32_Process -Filter "ProcessId=$PID").ParentProcessId
+    # TestManager (1cv8c launched with /TESTMANAGER) must NEVER be picked:
+    # its window has the same size and title as the TestClient's main window,
+    # and when the TestClient briefly shows a closing 255x85 file dialog the
+    # TestManager wins the by-area sort and gets captured instead.
+    $tmPids = @{}
+    Get-CimInstance Win32_Process -Filter "Name='1cv8c.exe'" -ErrorAction SilentlyContinue | ForEach-Object {
+        if ($_.CommandLine -and $_.CommandLine -match 'testmanager') { $tmPids[[int]$_.ProcessId] = $true }
+    }
     $procs = Get-Process -Name $ProcName -ErrorAction SilentlyContinue |
-        Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $parentPid }
+        Where-Object { $_.MainWindowHandle -ne 0 -and $_.Id -ne $parentPid -and -not $tmPids.ContainsKey($_.Id) }
     if (-not $procs) { return $null }
     # Prefer the LARGEST window (the real client UI); tie-break by start time.
     $scored = $procs | ForEach-Object {
