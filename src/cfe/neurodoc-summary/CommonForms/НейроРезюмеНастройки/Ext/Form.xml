@@ -156,6 +156,37 @@
 							</Title>
 							<ExtendedTooltip name="PagePromptExtendedTooltip" id="22"/>
 							<ChildItems>
+								<InputField name="DetailLevelInput" id="35">
+									<DataPath>УровеньДетальности</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Уровень детальности резюме</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xs:string">Кратко</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation/>
+												<Value xsi:type="xs:string">Подробно</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="DetailLevelInputContextMenu" id="36"/>
+									<ExtendedTooltip name="DetailLevelInputExtendedTooltip" id="37"/>
+								</InputField>
 								<InputField name="PromptTemplateInput" id="23">
 									<DataPath>PromptTemplate</DataPath>
 									<Title>
@@ -169,6 +200,31 @@
 									<Height>15</Height>
 									<ContextMenu name="PromptTemplateInputContextMenu" id="24"/>
 									<ExtendedTooltip name="PromptTemplateInputExtendedTooltip" id="25"/>
+								</InputField>
+							</ChildItems>
+						</Page>
+						<Page name="PageNotifications" id="38">
+							<EnableContentChange>true</EnableContentChange>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Уведомления</v8:content>
+								</v8:item>
+							</Title>
+							<ExtendedTooltip name="PageNotificationsExtendedTooltip" id="39"/>
+							<ChildItems>
+								<InputField name="AdminAddressInput" id="40">
+									<DataPath>АдресАдминистратора</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Адрес администратора для ошибок</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="AdminAddressInputContextMenu" id="41"/>
+									<ExtendedTooltip name="AdminAddressInputExtendedTooltip" id="42"/>
 								</InputField>
 							</ChildItems>
 						</Page>
@@ -264,6 +320,36 @@
 				<v8:Type>xs:string</v8:Type>
 				<v8:StringQualifiers>
 					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="УровеньДетальности" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Уровень детальности резюме</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресАдминистратора" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес администратора для ошибок</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>

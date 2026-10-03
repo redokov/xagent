@@ -9,6 +9,7 @@
   GET  /api/v1/documents/{id}/download -> текст в markdown (200)
 Слушает на 127.0.0.1:8004.
 """
+import os
 import re
 import sys
 import uuid
@@ -17,6 +18,12 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 HOST = "127.0.0.1"
 PORT = 8004
 
+# Per-request лог в отдельный файл (открывается/закрывается на каждую запись).
+# Нужен серверному коду 1С (тест 07-dedup): stderr-лог мока открыт
+# start_mocks.py на запись, и 1С получает «Ошибка совместного доступа» при чтении.
+REQ_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "logs", "mock_neuronir_requests.log")
+
 # Текст, который мок «очищенной» версии отдаёт 1С; из него расширение
 # сформирует резюме через OpenAI-мок (11434).
 CLEANED_MD = "# Договор (очищено от PII)\n\nСумма и условия обновлены.\n<PRIVATE_1>\n"
@@ -24,7 +31,13 @@ CLEANED_MD = "# Договор (очищено от PII)\n\nСумма и усл
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
-        sys.stderr.write("[mock-neuronir] %s\n" % (fmt % args))
+        line = "[mock-neuronir] %s" % (fmt % args)
+        sys.stderr.write(line + "\n")
+        try:
+            with open(REQ_LOG, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except OSError:
+            pass
 
     def _send(self, code, obj):
         body = obj.encode("utf-8") if isinstance(obj, str) else obj
@@ -62,6 +75,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    try:
+        with open(REQ_LOG, "a", encoding="utf-8") as f:
+            f.write("=== mock-neuronir started ===\n")
+    except OSError:
+        pass
     server = HTTPServer((HOST, PORT), Handler)
     print("Mock neuronir on http://%s:%d" % (HOST, PORT), flush=True)
     try:

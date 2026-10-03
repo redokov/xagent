@@ -18,12 +18,16 @@ HOST = "127.0.0.1"
 # без него отвечать HTTP 401 (тест неверного/пустого ключа).
 PORT = int(os.environ.get("MOCK_LLM_PORT", "11434"))
 FAIL_MODE = os.environ.get("MOCK_LLM_FAIL", "") == "1"
-# MOCK_LLM_REQUIRE_AUTH=1 — требовать заголовок "Authorization: Bearer ..." на POST:
-# без него отвечать HTTP 401 (тест неверного/пустого ключа).
 REQUIRE_AUTH = os.environ.get("MOCK_LLM_REQUIRE_AUTH", "") == "1"
 # MOCK_LLM_TOKEN — валидный токен при REQUIRE_AUTH=1: значение ПОСЛЕ "Bearer "
 # должно совпадать, иначе HTTP 401 (edge-таблица дизайна: ключ пустой/неверный -> 401).
 MOCK_LLM_TOKEN = os.environ.get("MOCK_LLM_TOKEN", "valid-token")
+
+# Per-request лог в отдельный файл (открывается/закрывается на каждую запись):
+# stderr-лог мока открыт start_mocks.py на запись, и серверный код 1С при чтении
+# получает «Ошибка совместного доступа» (тест 07-dedup меряет размер лога).
+REQ_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       "logs", "mock_llm_requests.log")
 
 
 def summary():
@@ -33,7 +37,13 @@ def summary():
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
-        sys.stderr.write(f"[mock-llm] {fmt % args}\n")
+        line = f"[mock-llm] {fmt % args}"
+        sys.stderr.write(line + "\n")
+        try:
+            with open(REQ_LOG, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except OSError:
+            pass
 
     def do_GET(self):
         if self.path == "/api/tags":
@@ -106,6 +116,11 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    try:
+        with open(REQ_LOG, "a", encoding="utf-8") as f:
+            f.write("=== mock-llm started ===\n")
+    except OSError:
+        pass
     server = HTTPServer((HOST, PORT), Handler)
     print(f"Mock OpenAI-compatible API on http://{HOST}:{PORT}", flush=True)
     try:

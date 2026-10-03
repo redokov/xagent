@@ -37,6 +37,7 @@ SERVER_FEATURES = [
     "04-e2e-multi",
     "05-llm-error",
     "06-large-file",
+    "07-dedup",
     "10-ut-01-02-queue",
     "10-ut-03-06-extract",
     "10-ut-07-09-previous-version",

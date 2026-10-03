@@ -23,6 +23,15 @@
 		<Metadata name="Constant.НейроРезюмеPromptTemplate" id="2d7154d7-b1ed-4e96-8f8a-77fb7e14439a" configVersion="bf501437c5fae0eaab889b25bdf501728f4021ae"/>
 		<Metadata name="Constant.НейроРезюмеPromptTemplate.ManagerModule" id="2d7154d7-b1ed-4e96-8f8a-77fb7e14439a.1" configVersion="eea8f3f41329d08487e2205106ede58a65f27140"/>
 		<Metadata name="Constant.НейроРезюмеPromptTemplate.ValueManagerModule" id="2d7154d7-b1ed-4e96-8f8a-77fb7e14439a.0" configVersion="a811ef9d80b9472e52d57bbeac1118b044711fdb"/>
+		<Metadata name="Constant.НейроРезюмеУровеньДетальности" id="ca4ed00f-8556-4440-ab44-677c32566931" configVersion="5b33d530b209f5b846395f4f936f15492a4f7a7f"/>
+		<Metadata name="Constant.НейроРезюмеУровеньДетальности.ManagerModule" id="ca4ed00f-8556-4440-ab44-677c32566931.1" configVersion="7600acc963017ea4f3e3102a514f088f20b36472"/>
+		<Metadata name="Constant.НейроРезюмеУровеньДетальности.ValueManagerModule" id="ca4ed00f-8556-4440-ab44-677c32566931.0" configVersion="46e6878d37d65b1d83eed593b69bf92c74ab10a9"/>
+		<Metadata name="Constant.НейроРезюмеАдресАдминистратора" id="507a9922-d749-4441-8bc5-7fa388411d2b" configVersion="c0aac57db4b1a3e4f04d49058714b6536dc3f5ae"/>
+		<Metadata name="Constant.НейроРезюмеАдресАдминистратора.ManagerModule" id="507a9922-d749-4441-8bc5-7fa388411d2b.1" configVersion="57218c316b6921e2cd61027a2387edc31a2d9471"/>
+		<Metadata name="Constant.НейроРезюмеАдресАдминистратора.ValueManagerModule" id="507a9922-d749-4441-8bc5-7fa388411d2b.0" configVersion="57218c316b6921e2cd61027a2387edc31a2d9471"/>
+		<Metadata name="DataProcessor.НейроРезюмеМониторинг" id="600aadf8-a291-450e-8a61-099d8e57d46f" configVersion="dd5b713f2f1f68bff8428cd69249dcab4fad99a5"/>
+		<Metadata name="DataProcessor.НейроРезюмеМониторинг.Form.Форма" id="9551b1ed-658c-4e91-80eb-9c195073770b" configVersion="6979a6d1f68a806cfb0d6f116440ff871cef30c1"/>
+		<Metadata name="DataProcessor.НейроРезюмеМониторинг.Form.Форма.Form" id="9551b1ed-658c-4e91-80eb-9c195073770b.0" configVersion="4fab9beb8c0f1651af7e01f8868c7ede08e3ef34"/>
 		<Metadata name="EventSubscription.НейроРезюмеПередЗаписьюСогласования" id="8f6aab69-a452-4de1-913d-5e90d8dec1aa" configVersion="5bee84f6e3a7fab261828a4a2492565cc35805be"/>
 		<Metadata name="InformationRegister.НейроРезюмеСогласования" id="81b6646a-2d22-4438-9c90-15eea7dc5a2a" configVersion="9231339151ae2ee447ae7b1e12fa713304d1369d">
 			<Metadata name="InformationRegister.НейроРезюмеСогласования.Attribute.СтатусОбработки" id="07d4b75d-919e-4137-8b89-7e5331194d69"/>

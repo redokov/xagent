@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:pal="http://v8.1c.ru/8.1/data/ui/colors/palette" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.22">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Мониторинг нейро-резюме</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<CommandBarLocation>Bottom</CommandBarLocation>
+	<ShowCommandBar>true</ShowCommandBar>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+		<ChildItems>
+			<Button name="RefreshButton" id="40">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Обновить</CommandName>
+				<ExtendedTooltip name="RefreshButtonExtendedTooltip" id="41"/>
+			</Button>
+			<Button name="RetryButton" id="42">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПовторитьОбработку</CommandName>
+				<ExtendedTooltip name="RetryButtonExtendedTooltip" id="43"/>
+			</Button>
+			<Button name="SkipButton" id="44">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПропуститьЗадачу</CommandName>
+				<ExtendedTooltip name="SkipButtonExtendedTooltip" id="45"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="GroupSummary" id="30">
+			<Group>Horizontal</Group>
+			<Representation>None</Representation>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="GroupSummaryExtendedTooltip" id="34"/>
+			<ChildItems>
+				<LabelField name="SummaryLabel" id="31">
+					<DataPath>СводкаСтатусов</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статусы</v8:content>
+						</v8:item>
+					</Title>
+					<Width>60</Width>
+					<AutoMaxWidth>false</AutoMaxWidth>
+					<ContextMenu name="SummaryLabelContextMenu" id="32"/>
+					<ExtendedTooltip name="SummaryLabelExtendedTooltip" id="33"/>
+				</LabelField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="Список" id="1">
+			<CommandBarLocation>None</CommandBarLocation>
+			<ReadOnly>true</ReadOnly>
+			<ChangeRowSet>false</ChangeRowSet>
+			<ChangeRowOrder>false</ChangeRowOrder>
+			<RowSelectionMode>Row</RowSelectionMode>
+			<EnableStartDrag>true</EnableStartDrag>
+			<FileDragMode>AsFile</FileDragMode>
+			<DataPath>Список</DataPath>
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список</v8:content>
+				</v8:item>
+			</Title>
+			<SearchStringLocation>None</SearchStringLocation>
+			<ViewStatusLocation>None</ViewStatusLocation>
+			<SearchControlLocation>None</SearchControlLocation>
+			<AutoRefresh>false</AutoRefresh>
+			<AutoRefreshPeriod>60</AutoRefreshPeriod>
+			<Period>
+				<v8:variant xsi:type="v8:StandardPeriodVariant">Custom</v8:variant>
+				<v8:startDate>0001-01-01T00:00:00</v8:startDate>
+				<v8:endDate>0001-01-01T00:00:00</v8:endDate>
+			</Period>
+			<ChoiceFoldersAndItems>Items</ChoiceFoldersAndItems>
+			<RestoreCurrentRow>false</RestoreCurrentRow>
+			<TopLevelParent xsi:nil="true"/>
+			<ShowRoot>true</ShowRoot>
+			<AllowRootChoice>false</AllowRootChoice>
+			<UpdateOnDataChange>Auto</UpdateOnDataChange>
+			<AllowGettingCurrentRowURL>true</AllowGettingCurrentRowURL>
+			<ContextMenu name="СписокКонтекстноеМеню" id="2"/>
+			<AutoCommandBar name="СписокКоманднаяПанель" id="3"/>
+			<ExtendedTooltip name="СписокExtendedTooltip" id="4"/>
+			<SearchStringAddition name="СписокСтрокаПоиска" id="5">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСтрокаПоискаКонтекстноеМеню" id="6"/>
+				<ExtendedTooltip name="СписокСтрокаПоискаРасширеннаяПодсказка" id="7"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="СписокСостояниеПросмотра" id="8">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокСостояниеПросмотраКонтекстноеМеню" id="9"/>
+				<ExtendedTooltip name="СписокСостояниеПросмотраРасширеннаяПодсказка" id="10"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="СписокУправлениеПоиском" id="11">
+				<AdditionSource>
+					<Item>Список</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="СписокУправлениеПоискомКонтекстноеМеню" id="12"/>
+				<ExtendedTooltip name="СписокУправлениеПоискомРасширеннаяПодсказка" id="13"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<LabelField name="ЗадачаСогласования" id="14">
+					<DataPath>Список.ЗадачаСогласования</DataPath>
+					<ContextMenu name="ЗадачаСогласованияКонтекстноеМеню" id="15"/>
+					<ExtendedTooltip name="ЗадачаСогласованияExtendedTooltip" id="35"/>
+				</LabelField>
+				<LabelField name="СтатусОбработки" id="16">
+					<DataPath>Список.СтатусОбработки</DataPath>
+					<ContextMenu name="СтатусОбработкиКонтекстноеМеню" id="17"/>
+					<ExtendedTooltip name="СтатусОбработкиExtendedTooltip" id="36"/>
+				</LabelField>
+				<LabelField name="ДатаФормирования" id="18">
+					<DataPath>Список.ДатаФормирования</DataPath>
+					<ContextMenu name="ДатаФормированияКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="ДатаФормированияExtendedTooltip" id="37"/>
+				</LabelField>
+				<LabelField name="ПопытокОбработки" id="20">
+					<DataPath>Список.ПопытокОбработки</DataPath>
+					<ContextMenu name="ПопытокОбработкиКонтекстноеМеню" id="21"/>
+					<ExtendedTooltip name="ПопытокОбработкиExtendedTooltip" id="38"/>
+				</LabelField>
+				<LabelField name="ДатаПоследнейОбработки" id="22">
+					<DataPath>Список.ДатаПоследнейОбработки</DataPath>
+					<ContextMenu name="ДатаПоследнейОбработкиКонтекстноеМеню" id="23"/>
+					<ExtendedTooltip name="ДатаПоследнейОбработкиExtendedTooltip" id="39"/>
+				</LabelField>
+				<LabelField name="РезюмеИзменений" id="24">
+					<DataPath>Список.РезюмеИзменений</DataPath>
+					<ContextMenu name="РезюмеИзмененийКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="РезюмеИзмененийExtendedTooltip" id="46"/>
+				</LabelField>
+				<LabelField name="Ошибка" id="26">
+					<DataPath>Список.Ошибка</DataPath>
+					<ContextMenu name="ОшибкаКонтекстноеМеню" id="27"/>
+					<ExtendedTooltip name="ОшибкаExtendedTooltip" id="47"/>
+				</LabelField>
+				<LabelField name="ИсходныйФайл" id="28">
+					<DataPath>Список.ИсходныйФайл</DataPath>
+					<ContextMenu name="ИсходныйФайлКонтекстноеМеню" id="29"/>
+					<ExtendedTooltip name="ИсходныйФайлExtendedTooltip" id="48"/>
+				</LabelField>
+				<LabelField name="ПредыдущаяВерсия" id="49">
+					<DataPath>Список.ПредыдущаяВерсия</DataPath>
+					<ContextMenu name="ПредыдущаяВерсияКонтекстноеМеню" id="50"/>
+					<ExtendedTooltip name="ПредыдущаяВерсияExtendedTooltip" id="51"/>
+				</LabelField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Список" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Список</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DynamicList</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<Settings xsi:type="DynamicList">
+				<ManualQuery>true</ManualQuery>
+				<DynamicDataRead>true</DynamicDataRead>
+				<QueryText>ВЫБРАТЬ
+	НейроРезюмеСогласования.ЗадачаСогласования,
+	НейроРезюмеСогласования.СтатусОбработки,
+	НейроРезюмеСогласования.ДатаФормирования,
+	НейроРезюмеСогласования.ПопытокОбработки,
+	НейроРезюмеСогласования.ДатаПоследнейОбработки,
+	НейроРезюмеСогласования.РезюмеИзменений,
+	НейроРезюмеСогласования.Ошибка,
+	НейроРезюмеСогласования.ИсходныйФайл,
+	НейроРезюмеСогласования.ПредыдущаяВерсия
+ИЗ
+	РегистрСведений.НейроРезюмеСогласования КАК НейроРезюмеСогласования</QueryText>
+				<MainTable>InformationRegister.НейроРезюмеСогласования</MainTable>
+				<ListSettings>
+					<dcsset:filter>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>dfcece9d-5077-440b-b6b3-45a5cb4538eb</dcsset:userSettingID>
+					</dcsset:filter>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>ДатаФормирования</dcsset:field>
+							<dcsset:orderType>Desc</dcsset:orderType>
+						</dcsset:item>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>88619765-ccb3-46c6-ac52-38e9c992ebd4</dcsset:userSettingID>
+					</dcsset:order>
+					<dcsset:conditionalAppearance>
+						<dcsset:viewMode>Normal</dcsset:viewMode>
+						<dcsset:userSettingID>b75fecce-942b-4aed-abc9-e6a02e460fb3</dcsset:userSettingID>
+					</dcsset:conditionalAppearance>
+					<dcsset:itemsViewMode>Normal</dcsset:itemsViewMode>
+					<dcsset:itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</dcsset:itemsUserSettingID>
+				</ListSettings>
+			</Settings>
+		</Attribute>
+		<Attribute name="СводкаСтатусов" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статусы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="Обновить" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить список и сводку по статусам</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Обновить</Action>
+		</Command>
+		<Command name="ПовторитьОбработку" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Повторить обработку</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вернуть выделенные задачи в очередь (статус QUEUED)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПовторитьОбработку</Action>
+		</Command>
+		<Command name="ПропуститьЗадачу" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Пропустить задачу</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Удалить записи выделенных задач из регистра</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПропуститьЗадачу</Action>
+		</Command>
+	</Commands>
+</Form>
