@@ -54,6 +54,10 @@ UI_FEATURES = [
 ]
 PORT_DEFAULT_MOCKS = (11434, 8004)
 PORT_FAIL_MOCK = 11499
+PRE_SANITIZE_SNIPPET = "pre_sanitize"   # З26: санация отравы перед прогоном
+SANITIZE_MARKERS = ("PRESCAN_TESTNAMED_DOCS", "POISON_DELETED", "POISON_ERR",
+                    "QUEUE_TOTAL", "SANITIZE_DELETED", "SANITIZE_KEPT",
+                    "SANITIZE_ERR", "QUEUE_AFTER")
 
 
 def port_open(port):
@@ -86,6 +90,54 @@ def run_feature(feature, tag, timeout):
     return verdict.get("verdict") or "FAIL", (logs[-1])
 
 
+def run_snippet_markers(snippet, tag, timeout):
+    """Прогон сниппета run_snippet.py с перехватом Сообщить-маркеров.
+    Возвращает (rc, {маркер: значение}). Маркеры ASCII, значения — до пробела."""
+    cmd = [sys.executable, os.path.join("scripts", "run_snippet.py"),
+           os.path.join("scripts", "snippets", snippet + ".bsl"),
+           "--tag", tag, "--timeout", str(timeout)]
+    proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE)
+    out, _ = proc.communicate()
+    text = out.decode("utf-8", errors="replace")
+    markers = {}
+    # Сообщить-маркеры читаем напрямую из va_1c-лога (print_snip_log фильтрует
+    # по подстроке «Сообщить», которой в чистых строках MARKER=value нет).
+    log_path = None
+    for ln in text.splitlines():
+        if ln.startswith("1C_OUT_LOG:"):
+            log_path = ln.split(":", 1)[1].strip()
+            break
+    if log_path and os.path.isfile(log_path):
+        for ln in open(log_path, encoding="utf-8-sig", errors="replace").read().splitlines():
+            ln = ln.strip()
+            for m in SANITIZE_MARKERS:
+                if ln.startswith(m + "=") and m not in markers:
+                    markers[m] = ln.split("=", 1)[1]
+            if ln == "DIRECT_OK" and "DIRECT" not in markers:
+                markers["DIRECT"] = "OK"
+            if ln.startswith("DIRECT_FAIL") and "DIRECT" not in markers:
+                markers["DIRECT"] = ln.split(":", 1)[1].strip() if ":" in ln else "FAIL"
+    return proc.returncode, markers
+
+
+def pre_sanitize(args):
+    """Префикс-санация регресса (протокол З26): отравленные ДействиеЗадачи
+    (тестовый мусор с битыми ссылками) + битые записи ОчередьУведомлений +
+    контрольный прямой дренаж. Гейт: DIRECT_OK, иначе РЗ уведомлений умрёт
+    и 05-ui-e2e-multi упадёт — лучше упасть сразу с диагнозом."""
+    print("PRE-SANITIZE: %s.bsl (poison docs + queue + direct drain)" % PRE_SANITIZE_SNIPPET)
+    rc, mk = run_snippet_markers(PRE_SANITIZE_SNIPPET, "allpre0", args.timeout_snippet)
+    for m in ("PRESCAN_TESTNAMED_DOCS", "POISON_DELETED", "POISON_ERR",
+              "QUEUE_TOTAL", "SANITIZE_DELETED", "SANITIZE_KEPT", "QUEUE_AFTER"):
+        print("  %s=%s" % (m, mk.get(m, "?")))
+    if rc != 0 or mk.get("DIRECT") != "OK" or "QUEUE_AFTER" not in mk:
+        print("PRE-SANITIZE: GATE FAILED (rc=%s DIRECT=%s)" % (rc, mk.get("DIRECT", "?")))
+        print("  РЗ уведомлений не переживёт прогон — чини по протоколу З26 "
+              "(env-facts §3/§6), не жди FAIL на 05-ui-e2e-multi.")
+        sys.exit(2)
+    print("PRE-SANITIZE: DIRECT_OK — gate passed")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--suite", default="all", choices=["all", "server", "ui"])
@@ -93,6 +145,9 @@ def main():
     ap.add_argument("--timeout-ui", type=int, default=500)
     ap.add_argument("--timeout-multi", type=int, default=1500)
     ap.add_argument("--skip-failmock", action="store_true")
+    ap.add_argument("--skip-sanitize", action="store_true",
+                    help="skip З26 pre-sanitize gate (debug only)")
+    ap.add_argument("--timeout-snippet", type=int, default=600)
     args = ap.parse_args()
 
     t0 = time.time()
@@ -119,14 +174,18 @@ def main():
 
     results = []
     try:
-        # 2. Server + UT phase.
+        # 2. Pre-sanitize (З26) — до обеих фаз: РЗ уведомлений общий.
+        if not args.skip_sanitize:
+            pre_sanitize(args)
+
+        # 3. Server + UT phase.
         if args.suite in ("all", "server"):
             for f in SERVER_FEATURES:
                 v, log = run_feature(f, "all_" + f, args.timeout_server)
                 results.append((f, v))
                 print("[%s] %s" % (v, f))
 
-        # 3. UI phase.
+        # 4. UI phase.
         if args.suite in ("all", "ui"):
             for snippet, tag in (("p3_cleanup", "allpre1"), ("subs_fix", "allpre2")):
                 subprocess.call([sys.executable, os.path.join("scripts", "run_snippet.py"),
@@ -148,7 +207,7 @@ def main():
                 pass
             print("FAIL-MOCK %d stopped" % PORT_FAIL_MOCK)
 
-    # 4. Summary.
+    # 5. Summary.
     print("")
     print("=== SUMMARY (%d features, %d min) ===" % (
         len(results), int((time.time() - t0) / 60)))
