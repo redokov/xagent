@@ -9,7 +9,7 @@
 | ID | Feature | Status | Requirements | Design | Tasks | Review |
 |----|---------|--------|--------------|--------|-------|--------|
 | 001 | neurodoc-functional-batch (F1–F5) | review:done | OK | OK | OK | R1 done; R2 blocked (D-14 — универсальная форма Документ.ДействиеЗадачи, решение за человеком); R3 done-без-email (D-15, только ЖР); R4 done; R5 done. NFR: N1 round-trip OK (33 identical + 9 semantic-equal, 0 REAL); N2 15/15 серверных PASS; N3 07-dedup PASS; N4 подтверждено (0 запросов к мокам); N5 соблюдено |
-| 002 | code-review-fixes (ревью 2026-11-06) | tasks:approved | OK | OK | OK | — |
+| 002 | code-review-fixes (ревью 2026-11-06) | **done** | OK | OK | OK | R1 done (task-01/02), R2 done (task-03/04), R3 done (task-05, round-trip 0 REAL), R4 done (task-06), R5 done (task-07/08); NFR: N1 (pre_load→bsl→db-load+rz_toggle→Vanessa) выполнен на каждой задаче; N2 (round-trip) 0 REAL; N3 21/22 PASS (05-ui-e2e-multi — известный flake, 3 ночи до task-02); N4 подтверждено (деструктивных операций не было); N5 соблюдено (07-dedup, 05-llm-error-контракт, PII-очистка в регрессе); 34 находки закрыты из 37; 14 коммитов; финальный регресс 20 мин. |
 
 ## Handoff
 
@@ -20,4 +20,6 @@
 - [x] requirements/design/tasks утверждены (полномочие пользователя, отсутствует — см. decisions)
 - [x] Последовательное исполнение task-01…task-08 субагентами (ночной запуск 2026-10-03,
   итог — `docs/unattended-2026-10-03/final-report.md`)
-- [ ] Ночной запуск спеки 002: task-01…task-09 (`docs/unattended-2026-11-06/prompt.md`)
+- [x] Ночной запуск спеки 002: task-01…task-09 (`docs/unattended-2026-11-06/prompt.md`) — **ЗАВЕРШЕН**:
+  все 9 задач DONE (task-09: финальный регресс 21/22 PASS + round-trip 0 REAL + отчёт),
+  финал — `docs/unattended-2026-11-06/final-report.md`

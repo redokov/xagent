@@ -41,6 +41,8 @@ SERVER_FEATURES = [
     "06-large-file",
     "07-dedup",
     "08-admin-email",
+    "09-retry-error",
+    "10-admin-email-e2e",
     "11-pii-chain",
     "10-ut-01-02-queue",
     "10-ut-03-06-extract",
