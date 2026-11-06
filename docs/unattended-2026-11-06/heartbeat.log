@@ -13,3 +13,5 @@
 2026-11-06T19:50:00Z task=task-02 status=AC-probe2 ALL PASS: CYCLE1/2 QUEUED+backoff held, CYCLE3 ERROR TRIES=3, 1 email RCPT, partB COMPLETED TRIES=2; 05-llm-error EXPECTED-FAIL (contract change -> task-07); email UZ restored; mocks stopped -> task-02 DONE
 2026-11-06T20:35:00Z task=task-03 status=gates: pre_load PASS, bsl_analyze PASS (0E/13W), db-load+udbcfg_manual(rc=0)+rz_toggle PASS
 2026-11-06T21:00:00Z task=task-03 status=AC-probe ALL PASS: A external-http->ERROR permanent (HTTPS reason, no call), B 28MB->COMPLETED empty resume + limit reason (mocks down = proof no calls); 00-smoke PASS, 06-large-file PASS (localhost http works) -> task-03 DONE
+2026-11-06T21:35:00Z task=task-04 status=gates: pre_load PASS, bsl_analyze PASS (0E/13W Module; БП baseline 1E/9W pre-existing, unmodified), db-load+udbcfg_manual(rc=0)+rz_toggle PASS
+2026-11-06T21:45:00Z task=task-04 status=AC-probe ALL PASS: garbage LLM (200+content=null) -> QUEUED TRIES=1 R-EMPTY (retry, not COMPLETED); ЖР sweep 311 entries (event=НейроРезюме.Сервер) GARBAGE=0 (no bodies/filenames/ctrl); sanitized-name multipart -> neuronir POST 202; 00-smoke PASS -> task-04 DONE
