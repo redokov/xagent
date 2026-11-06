@@ -3,6 +3,9 @@
 Эмулирует POST /v1/chat/completions — возвращает резюме вида
 "протокол изменений <дата-время ISO с секундами>" (текущее время на каждый запрос).
 Слушает на 127.0.0.1:11434.
+
+Дополнительно (R5.3, finding #29) пишет тела запросов в
+logs/mock_llm_bodies.log (см. BODY_LOG/log_body) — ответы мока не меняются.
 """
 import json
 import os
@@ -28,6 +31,27 @@ MOCK_LLM_TOKEN = os.environ.get("MOCK_LLM_TOKEN", "valid-token")
 # получает «Ошибка совместного доступа» (тест 07-dedup меряет размер лога).
 REQ_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                        "logs", "mock_llm_requests.log")
+
+# R5.3 (finding #29): per-request лог ТЕЛ запросов (отдельный файл, append).
+# Блок на запрос: строка-разделитель "=== BODY <момент> <path> ===" + тело
+# (utf-8, errors=replace), до 4000 символов на запись. Нужен серверному коду
+# 1С (тест 11-pii-chain): проверка, что в LLM уходит ОЧИЩЕННЫЙ от PII текст.
+BODY_LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "logs", "mock_llm_bodies.log")
+BODY_LOG_LIMIT = 4000
+
+
+def log_body(path, raw):
+    """Append request body block to BODY_LOG (per-request, open/close per write)."""
+    stamp = datetime.now().isoformat(timespec="seconds")
+    text = raw.decode("utf-8", errors="replace")[:BODY_LOG_LIMIT]
+    try:
+        with open(BODY_LOG, "a", encoding="utf-8") as f:
+            f.write("=== BODY %s %s ===\n" % (stamp, path))
+            f.write(text.rstrip("\n"))
+            f.write("\n")
+    except OSError:
+        pass
 
 
 def summary():
@@ -75,6 +99,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
         length = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(length) if length else b"{}"
+        log_body(self.path, raw)
         try:
             req = json.loads(raw)
         except Exception:

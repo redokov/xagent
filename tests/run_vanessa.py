@@ -67,6 +67,10 @@ def pick_feature(arg):
         arg = cand
     arg = os.path.normpath(arg)
     p = arg
+    # R5.4 (finding #37): tmp-* probe-фичи исключаются из любых прогонов.
+    if os.path.basename(p).startswith("tmp-"):
+        sys.stderr.write("Feature is a tmp-* probe (excluded, R5.4): %s\n" % p)
+        sys.exit(2)
     if not os.path.isfile(p):
         sys.stderr.write("Feature not found: %s\n" % p)
         sys.exit(2)

@@ -19,3 +19,4 @@
 2026-11-06T22:55:00Z task=task-06 status=gates: pre_load PASS (src 0 err), AC broken-XML -> error list no traceback PASS, AC start_mocks rollback on occupied port PASS (llm rolled back, foreign alive), shim PII-gate PASS, ast.run_all PASS -> task-06 DONE
 2026-11-06T22:55:00Z task=task-06 status=verified coordinator-side: pre_load --root bad XML -> rc=1, error list, no traceback; ast OK; start_mocks rollback (agent-proven + diff reviewed) -> task-06 DONE
 2026-11-07T00:40:00Z task=task-07 status=gates: 05-llm-error PASS (new contract QUEUED/tries=1), 09-retry-error PASS (QUEUED/QUEUED/ERROR N=3, 1 email RCPT, backoff held), 10-admin-email-e2e PASS (real queue path, 1 RCPT, decoded subject) -> task-07 DONE
+2026-11-07T01:00:00Z task=task-08 status=gates: 11-pii-chain PASS (PII-IN-NEURONIR=1>0, PII-IN-LLM=0, COMPLETED), tmp-* exclusion verified (pick_feature exit=2, run_all lists clean, tmp files deleted) -> task-08 DONE

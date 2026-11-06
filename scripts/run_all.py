@@ -41,6 +41,7 @@ SERVER_FEATURES = [
     "06-large-file",
     "07-dedup",
     "08-admin-email",
+    "11-pii-chain",
     "10-ut-01-02-queue",
     "10-ut-03-06-extract",
     "10-ut-07-09-previous-version",
@@ -55,6 +56,12 @@ UI_FEATURES = [
     "05-ui-e2e-multi",
     "07-ui-settings",
 ]
+# R5.4 (finding #37): tmp-* probe-фичи не попадают в прогон ни при каком
+# перечислении (защитный фильтр; основная защита — pick_feature в run_vanessa.py).
+SERVER_FEATURES = [f for f in SERVER_FEATURES
+                   if not os.path.basename(f).startswith("tmp-")]
+UI_FEATURES = [f for f in UI_FEATURES
+               if not os.path.basename(f).startswith("tmp-")]
 PORT_DEFAULT_MOCKS = (11434, 8004)
 PORT_FAIL_MOCK = 11499
 PORT_SMTP_MOCK = 2525   # 08-admin-email (mock_smtp_server.py)
