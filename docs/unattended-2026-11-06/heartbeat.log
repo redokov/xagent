@@ -8,3 +8,6 @@
 2026-11-06T17:38:00Z task=task-01 status=gates: rz_toggle PASS
 2026-11-06T17:42:00Z task=task-01 status=gates: 00-smoke PASS (verdict via parse_va_results)
 2026-11-06T17:45:00Z task=task-01 status=gates: 07-dedup PASS; AC-probe ALL PASS (PUT2 COUNT=1 QUEUED; CYCLE1 SKIPPED TRIES=1; CYCLE2 unchanged; REREQ QUEUED TRIES=0) -> task-01 DONE
+2026-11-06T19:00:00Z task=task-02 status=gates: pre_load PASS, bsl_analyze PASS (0E/13W=baseline), db-load PASS (UpdateDBCfg OK), rz_toggle PASS
+2026-11-06T19:30:00Z task=task-02 status=INCIDENT resolved: db-load UpdateDBCfg без -SessionTerminate force не применял расширение к рантайму; лечение udbcfg_manual.ps1 (rc=0), runtime-unit теперь TRANSIENT=Da на 500
+2026-11-06T19:50:00Z task=task-02 status=AC-probe2 ALL PASS: CYCLE1/2 QUEUED+backoff held, CYCLE3 ERROR TRIES=3, 1 email RCPT, partB COMPLETED TRIES=2; 05-llm-error EXPECTED-FAIL (contract change -> task-07); email UZ restored; mocks stopped -> task-02 DONE
