@@ -1,0 +1,372 @@
+[
+ {
+  "id": 1,
+  "title": "Очередь не захватывает задачу атомарно; возможна параллельная обработка одной записи",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 1272
+ },
+ {
+  "id": 2,
+  "title": "Ошибки внешних сервисов переводят задачу в ERROR с первой попытки, поэтому заявленные ретраи не работают",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "high",
+  "ok": true,
+  "reason_len": 1273
+ },
+ {
+  "id": 3,
+  "title": "Исключение после неудачного Записать() проглатывается на уровне цикла, а запись остаётся PROCESSING",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 1179
+ },
+ {
+  "id": 4,
+  "title": "Проверка существующей записи очереди не читает регистр из базы",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 773
+ },
+ {
+  "id": 5,
+  "title": "Удаление/отмена задачи согласования не синхронизируется с очередью",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 1285
+ },
+ {
+  "id": 6,
+  "title": "Email о финальной ошибке не является надёжным и дедуплицированным сигналом",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 814
+ },
+ {
+  "id": 7,
+  "title": "Внешние вызовы разрешают незашифрованный HTTP",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 1087
+ },
+ {
+  "id": 8,
+  "title": "Нет ограничения размера входного файла и защиты от ZIP-бомб",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 975
+ },
+ {
+  "id": 9,
+  "title": "Ответы внешних сервисов и вывод LLM попадают в ЖР и админское письмо",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 975
+ },
+ {
+  "id": 10,
+  "title": "Привилегированный режим не сбрасывается при раннем выходе",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": false,
+  "ds_sev": "not-a-bug",
+  "ok": true,
+  "reason_len": 668
+ },
+ {
+  "id": 11,
+  "title": "Содержимое документа передаётся LLM как исполняемо выглядящий пользовательский текст",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 724
+ },
+ {
+  "id": 12,
+  "title": "JSON-ответ LLM и текст резюме не валидируются перед сохранением и письмом",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 1177
+ },
+ {
+  "id": 13,
+  "title": "Polling не имеет общего дедлайна и фактически может длиться часами",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 979
+ },
+ {
+  "id": 14,
+  "title": "Имя файла без экранирования вставляется в multipart-заголовок",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 698
+ },
+ {
+  "id": 15,
+  "title": "Основная роль раскрывает и позволяет изменять OpenAI API-ключ",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "high",
+  "ok": true,
+  "reason_len": 966
+ },
+ {
+  "id": 16,
+  "title": "Доступ к регистру выдан без ограничений RLS",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 903
+ },
+ {
+  "id": 17,
+  "title": "Для регламентного задания не задано расписание",
+  "claimed": "high",
+  "opus": false,
+  "ds_real": false,
+  "ds_sev": "not-a-bug",
+  "ok": true,
+  "reason_len": 695
+ },
+ {
+  "id": 18,
+  "title": "Поле OpenAI API-ключа отображается как обычная строка",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 716
+ },
+ {
+  "id": 19,
+  "title": "При ошибке проверки подключения кнопка остается заблокированной",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": false,
+  "ds_sev": "not-a-bug",
+  "ok": true,
+  "reason_len": 993
+ },
+ {
+  "id": 20,
+  "title": "Сохраняется исходный multipart с PII в постоянный файл",
+  "claimed": "high",
+  "opus": true,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 885
+ },
+ {
+  "id": 21,
+  "title": "Частично запущенные моки остаются при ошибке старта",
+  "claimed": "high",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 929
+ },
+ {
+  "id": 22,
+  "title": "Ошибка запуска базовых моков игнорируется",
+  "claimed": "high",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 923
+ },
+ {
+  "id": 23,
+  "title": "Занятые порты fail-мока и SMTP принимаются без проверки владельца",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 995
+ },
+ {
+  "id": 24,
+  "title": "Idle SMTP-клиенты и accept не имеют таймаутов",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 781
+ },
+ {
+  "id": 25,
+  "title": "Не проверяется успешность убийства дерева 1С и не выполняется reap",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 654
+ },
+ {
+  "id": 26,
+  "title": "Валидатор падает исключением на неполной XML-структуре",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 887
+ },
+ {
+  "id": 27,
+  "title": "При сбое runner выбирается устаревший лог предыдущего прогона",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "medium",
+  "ok": true,
+  "reason_len": 969
+ },
+ {
+  "id": 28,
+  "title": "SMTP-мок не снимает dot-stuffing в DATA",
+  "claimed": "low",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 754
+ },
+ {
+  "id": 29,
+  "title": "Заявленный сценарий PII-очистки не проверяется по цепочке neuronir → LLM",
+  "claimed": "high",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 691
+ },
+ {
+  "id": 30,
+  "title": "Сценарий заявлен как retry/финальный ERROR, но проверяет только один вызов обработки",
+  "claimed": "high",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 1002
+ },
+ {
+  "id": 31,
+  "title": "E2E-08 не проверяет ERROR → email и не проверяет письмо в SMTP-моке",
+  "claimed": "high",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "high",
+  "ok": true,
+  "reason_len": 867
+ },
+ {
+  "id": 32,
+  "title": "Проверка PII в резюме дублируется и имеет слабый контракт",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 1220
+ },
+ {
+  "id": 33,
+  "title": "UI E2E зависит от жёстких ожиданий 30 и 660 секунд и от состояния общей базы",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 838
+ },
+ {
+  "id": 34,
+  "title": "Дублируются UI-сценарии создания согласования без проверки результата",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 1224
+ },
+ {
+  "id": 35,
+  "title": "Проверка «0 HTTP-запросов» основана на размере файлов логов",
+  "claimed": "medium",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 651
+ },
+ {
+  "id": 36,
+  "title": "Ключевые UI-сценарии отключены как draft и не покрывают заявленный результат",
+  "claimed": "low",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 834
+ },
+ {
+  "id": 37,
+  "title": "В репозитории остаются временные probe-фичи, включая сценарий только с паузой",
+  "claimed": "low",
+  "opus": null,
+  "ds_real": true,
+  "ds_sev": "low",
+  "ok": true,
+  "reason_len": 664
+ }
+]
