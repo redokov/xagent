@@ -1,0 +1,10 @@
+2026-11-06T14:01:08Z task=setup status=started (armed cont-after-reset 8/20h)
+2026-11-06T14:01:10Z task=setup status=PASS (cont-after-reset armed repeat=8 ttl=20h, check=armed)
+2026-11-06T14:05:00Z task=setup status=GUI confirmed by user (interactive session, TestClient OK, UI-features runnable)
+2026-11-06T17:16:00Z task=setup status=probe PASS (VA server pipeline OK, client session OK after deny off, RZ register readable)
+2026-11-06T14:55:26Z task=task-01 status=CODE_EDITED_GATES_PENDING edits=queue-idempotency+atomic-claim baseline_bsl=1file_W13I29H237 pre_load=NOT_RUN db_load=NOT_RUN va=NOT_RUN
+2026-11-06T18:25:00Z task=task-01 status=gates: pre_load PASS, bsl_analyze PASS (0 Error after fix of 2 new BeginTransactionBeforeTryCatch; Warning 13 = baseline)
+2026-11-06T17:35:00Z task=task-01 status=gates: db-load PASS (check_modules OK, dump-from-DB contains new method, Module.bsl byte-identical; round-trip 0 REAL), deny off
+2026-11-06T17:38:00Z task=task-01 status=gates: rz_toggle PASS
+2026-11-06T17:42:00Z task=task-01 status=gates: 00-smoke PASS (verdict via parse_va_results)
+2026-11-06T17:45:00Z task=task-01 status=gates: 07-dedup PASS; AC-probe ALL PASS (PUT2 COUNT=1 QUEUED; CYCLE1 SKIPPED TRIES=1; CYCLE2 unchanged; REREQ QUEUED TRIES=0) -> task-01 DONE
