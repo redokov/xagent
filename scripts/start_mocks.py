@@ -13,8 +13,10 @@ verifies health via POST (never GET):
 
 Idempotent: if a port is already open and the service on it passes the health
 check, that mock is NOT started again. If a port is open but health fails,
-that is an infrastructure error (foreign process on the port): exit 2, and
-NOTHING is killed by this script (use scripts/stop_mocks.py for mocks).
+that is an infrastructure error (foreign process on the port): exit 2. The
+foreign process is NEVER killed (use scripts/stop_mocks.py for mocks), but
+every mock started by THIS invocation is rolled back (R4.2: no partially
+started mocks left behind on any failure).
 
 Per-mock output: tests/logs/mock_<name>_stdout.log and mock_<name>_stderr.log
 (append mode; the mock servers write their request log to stderr).
@@ -25,7 +27,9 @@ Usage (from the project root):
 Exit codes:
     0  both mocks alive (started now or already healthy)
     1  a mock was started but did not become healthy within the timeout
-    2  a port is occupied by a process that is not our mock (nothing killed)
+       (all mocks started by this invocation are stopped first)
+    2  a port is occupied by a process that is not our mock (that process is
+       not killed; mocks started by this invocation are stopped first)
 """
 
 import json
@@ -133,7 +137,7 @@ MOCKS = [
 
 
 def start_mock(mock):
-    """Start one mock and wait until healthy. Returns pid (int)."""
+    """Start one mock and wait until healthy. Returns the Popen object."""
     script = os.path.join(ROOT, mock["script"])
     out_path = os.path.join(LOG_DIR, "mock_%s_stdout.log" % mock["name"])
     err_path = os.path.join(LOG_DIR, "mock_%s_stderr.log" % mock["name"])
@@ -156,49 +160,89 @@ def start_mock(mock):
         except (OSError, ValueError) as err:
             ok, why = False, repr(err)
         if ok:
-            return proc.pid
+            return proc
         time.sleep(POLL_S)
     proc.kill()
+    # R4.2: after kill() always wait() - no zombies / no held ports.
+    try:
+        proc.wait(timeout=5)
+    except subprocess.TimeoutExpired:
+        try:
+            proc.kill()
+            proc.wait(timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
     raise RuntimeError(
         "mock %s did not become healthy in %.0fs (%s); process killed, see %s"
         % (mock["name"], START_TIMEOUT_S, why, err_path))
 
 
+def stop_all(procs):
+    """Stop every mock process started by THIS invocation (R4.2):
+    kill() + wait(5); one more kill()+wait(5) if the first wait timed out."""
+    for proc in procs:
+        if proc.poll() is not None:
+            continue  # already exited
+        try:
+            proc.kill()
+        except OSError:
+            pass
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            try:
+                proc.kill()
+                proc.wait(timeout=5)
+            except (OSError, subprocess.TimeoutExpired):
+                pass
+
+
 def main():
     os.makedirs(LOG_DIR, exist_ok=True)
     pids = {}
-    started = []
-    for mock in MOCKS:
-        name = mock["name"]
-        if not port_open(mock["port"]):
-            try:
-                pid = start_mock(mock)
-            except InfraError:
-                raise
-            except RuntimeError as err:
-                print("START_MOCKS_FAIL [%s] %s" % (name, err))
-                return 1
-            pids[name] = pid
-            started.append(name)
-            print("[%s] started %s (PID %s) -> mock_%s_stdout.log"
-                  % (name, mock["script"], pid, name))
-        else:
-            try:
-                ok, why = mock["health"]()
-            except (OSError, ValueError) as err:
-                ok, why = False, repr(err)
-            if not ok:
-                print("START_MOCKS_FAIL [%s] port %d is occupied, but health "
-                      "check failed (%s) - foreign process; refusing to start "
-                      "or kill anything (exit 2)" % (name, mock["port"], why))
-                return 2
-            pids[name] = None  # healthy but pre-existing: pid unknown here
-            print("[%s] port %d already open, health OK (%s) - not duplicating"
-                  % (name, mock["port"], why))
+    started = []   # [(name, Popen)] started by THIS invocation
+    success = False
+    try:
+        for mock in MOCKS:
+            name = mock["name"]
+            if not port_open(mock["port"]):
+                try:
+                    proc = start_mock(mock)
+                except InfraError:
+                    raise
+                except RuntimeError as err:
+                    print("START_MOCKS_FAIL [%s] %s" % (name, err))
+                    return 1
+                pids[name] = proc.pid
+                started.append((name, proc))
+                print("[%s] started %s (PID %s) -> mock_%s_stdout.log"
+                      % (name, mock["script"], proc.pid, name))
+            else:
+                try:
+                    ok, why = mock["health"]()
+                except (OSError, ValueError) as err:
+                    ok, why = False, repr(err)
+                if not ok:
+                    print("START_MOCKS_FAIL [%s] port %d is occupied, but health "
+                          "check failed (%s) - foreign process; refusing to start "
+                          "or kill anything (exit 2)" % (name, mock["port"], why))
+                    return 2
+                pids[name] = None  # healthy but pre-existing: pid unknown here
+                print("[%s] port %d already open, health OK (%s) - not duplicating"
+                      % (name, mock["port"], why))
 
-    with open(PID_FILE, "w", encoding="utf-8") as f:
-        f.write(json.dumps({"pids": pids, "started": started}, sort_keys=True)
-                + "\n")
+        with open(PID_FILE, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"pids": pids,
+                                "started": [n for n, _ in started]},
+                               sort_keys=True) + "\n")
+        success = True
+    finally:
+        # R4.2: on ANY failure stop every process this invocation started
+        # (a foreign port occupant is never touched).
+        if not success and started:
+            stop_all([proc for _, proc in started])
+            print("START_MOCKS: rolled back %d mock(s) started by this run: %s"
+                  % (len(started), ", ".join(n for n, _ in started)))
     print("START_MOCKS_OK llm_pid=%s neuronir_pid=%s"
           % (pids["llm"], pids["neuronir"]))
     return 0

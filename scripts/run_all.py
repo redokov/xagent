@@ -17,9 +17,11 @@ What it does:
      05-ui-e2e-multi needs a GUI desktop (TestClient windows).
   4. Prints a PASS/FAIL summary; exit code 0 iff all PASS.
 
-Verdict source: scripts/parse_va_results.parse_1c_log on the newest
-tests/logs/va_1c_*.log produced by each run (run_vanessa exit code is
-always 0 - only the log decides).
+Verdict source: scripts/parse_va_results.parse_1c_log on the FRESH
+va_1c_*.log of THIS run only (mtime/список фиксируются до запуска; если
+раннер упал и нового лога нет — FAIL с причиной, устаревший лог предыдущего
+прогона НЕ парсится). run_vanessa exit code is always 0 - only the log
+decides.
 """
 from __future__ import print_function
 import argparse, glob, os, socket, subprocess, sys, time
@@ -81,15 +83,21 @@ def run(cmd, timeout, env=None):
 def run_feature(feature, tag, timeout):
     cmd = [sys.executable, os.path.join("tests", "run_vanessa.py"),
            "--feature", feature, "--tag", tag, "--timeout", str(timeout)]
+    log_glob = os.path.join(ROOT, "tests", "logs", "va_1c_*.log")
+    # R4.3: fix the log set + mtimes BEFORE the run so only a FRESH log of
+    # THIS run can be parsed - never a stale log of a previous run.
+    before = {p: os.path.getmtime(p) for p in glob.glob(log_glob)}
     proc = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL)
     proc.wait()
-    logs = sorted(glob.glob(os.path.join(ROOT, "tests", "logs", "va_1c_*.log")),
-                  key=os.path.getmtime)
-    if not logs:
-        return "FAIL", "no va_1c log"
-    verdict = parse_va_results.parse_1c_log(logs[-1])
-    return verdict.get("verdict") or "FAIL", (logs[-1])
+    fresh = [p for p in glob.glob(log_glob)
+             if p not in before or os.path.getmtime(p) > before[p]]
+    if not fresh:
+        return "FAIL", ("no fresh va_1c log of this run (runner rc=%s)"
+                        % proc.returncode)
+    log = max(fresh, key=os.path.getmtime)
+    verdict = parse_va_results.parse_1c_log(log)
+    return verdict.get("verdict") or "FAIL", log
 
 
 def run_snippet_markers(snippet, tag, timeout):
@@ -161,8 +169,19 @@ def main():
     missing = [p for p in PORT_DEFAULT_MOCKS if not port_open(p)]
     if missing:
         print("MOCKS: starting via start_mocks.py (closed: %s)" % missing)
-        subprocess.call([sys.executable, os.path.join("scripts", "start_mocks.py")],
-                        cwd=ROOT)
+        rc = subprocess.call(
+            [sys.executable, os.path.join("scripts", "start_mocks.py")],
+            cwd=ROOT)
+        if rc != 0:
+            # R4.3/finding #22: do NOT ignore a failed mock start - the suite
+            # would run against missing/partial mocks and produce false FAIL.
+            print("MOCKS: start_mocks.py failed (rc=%s) - aborting run" % rc)
+            sys.exit(2)
+        still_missing = [p for p in PORT_DEFAULT_MOCKS if not port_open(p)]
+        if still_missing:
+            print("MOCKS: ports still CLOSED after start_mocks.py: %s "
+                  "- aborting run" % still_missing)
+            sys.exit(2)
     for p in PORT_DEFAULT_MOCKS:
         print("MOCK %d: %s" % (p, "OPEN" if port_open(p) else "CLOSED"))
     if not args.skip_failmock:

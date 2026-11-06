@@ -39,11 +39,17 @@ Usage:
 Request log: tests/logs/night_shim.log (one line per request, upstream ms).
 The real neuronir itself is expected to be started separately by the night
 session (see RUN.md of C:/MyProjects/neurodoc).
+
+PII hygiene (R4.1): the raw upload multipart may contain PII (.docx text),
+so it is NEVER written to disk in the normal mode. A debug dump is available
+only behind NEURONIR_DUMP=1, goes to a private temp file and is deleted in a
+finally block of the request handler - no PII is left on disk.
 """
 import http.client
 import os
 import re
 import sys
+import tempfile
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -71,6 +77,37 @@ def shim_log(line):
             f.write("%s %s\n" % (time.strftime("%Y-%m-%dT%H:%M:%S"), line))
     except OSError:
         pass
+
+
+def maybe_dump_multipart(body):
+    """Debug dump of the raw multipart body (may contain PII!).
+
+    R4.1: only when NEURONIR_DUMP=1; written to a private temp file
+    (tempfile.mkstemp, owner-only permissions where supported). The CALLER
+    MUST delete the returned path in a finally block. Returns path or None.
+    """
+    if os.environ.get("NEURONIR_DUMP") != "1":
+        return None
+    path = None
+    try:
+        fd, path = tempfile.mkstemp(prefix="night_shim_post_", suffix=".bin")
+        with os.fdopen(fd, "wb") as f:
+            f.write(body)
+        try:
+            os.chmod(path, 0o600)  # best effort, owner-only
+        except OSError:
+            pass
+        shim_log("POST /api/v1/documents: PII dump %d bytes -> %s "
+                 "(deleted after request)" % (len(body), path))
+        return path
+    except OSError as err:
+        shim_log("POST /api/v1/documents: dump failed (%r)" % err)
+        if path is not None:
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+        return None
 
 
 def rebuild_multipart(body, content_type):
@@ -183,20 +220,22 @@ class Handler(BaseHTTPRequestHandler):
         body = self.rfile.read(length)
         if _re_post.match(self.path):
             ctype = self.headers.get("Content-Type", "")
-            # debug: dump the raw multipart body (1C builds it oddly - see
-            # the CR-at-boundary warnings from python_multipart)
+            # Debug dump of the raw multipart (PII!) - only behind
+            # NEURONIR_DUMP=1, to a temp file, guaranteed delete in finally.
+            dump_path = maybe_dump_multipart(body)
             try:
-                with open(os.path.join(ROOT, "tests", "logs",
-                                       "night_shim_post.bin"), "wb") as f:
-                    f.write(body)
-            except OSError:
-                pass
-            body = rebuild_multipart(body, ctype)
-            # upstream wants the trailing-slash URL; extension posts
-            # without it and would get a 307 (mock exists for the same
-            # reason, see tests/mock_neuronir_server.py).
-            self._forward("POST", "/api/v1/documents/", body=body,
-                          ctype=ctype)
+                body = rebuild_multipart(body, ctype)
+                # upstream wants the trailing-slash URL; extension posts
+                # without it and would get a 307 (mock exists for the same
+                # reason, see tests/mock_neuronir_server.py).
+                self._forward("POST", "/api/v1/documents/", body=body,
+                              ctype=ctype)
+            finally:
+                if dump_path is not None:
+                    try:
+                        os.remove(dump_path)
+                    except OSError:
+                        pass
             return
         self._reply(404, b'{"detail": "Not Found"}',
                     "application/json; charset=utf-8")
