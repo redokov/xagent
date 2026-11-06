@@ -96,6 +96,7 @@
 									</Title>
 									<Width>40</Width>
 									<AutoMaxWidth>false</AutoMaxWidth>
+									<PasswordMode>true</PasswordMode>
 									<ContextMenu name="OpenAIKeyInputContextMenu" id="16"/>
 									<ExtendedTooltip name="OpenAIKeyInputExtendedTooltip" id="17"/>
 								</InputField>
