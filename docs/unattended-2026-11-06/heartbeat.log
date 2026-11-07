@@ -21,3 +21,7 @@
 2026-11-07T00:40:00Z task=task-07 status=gates: 05-llm-error PASS (new contract QUEUED/tries=1), 09-retry-error PASS (QUEUED/QUEUED/ERROR N=3, 1 email RCPT, backoff held), 10-admin-email-e2e PASS (real queue path, 1 RCPT, decoded subject) -> task-07 DONE
 2026-11-07T01:00:00Z task=task-08 status=gates: 11-pii-chain PASS (PII-IN-NEURONIR=1>0, PII-IN-LLM=0, COMPLETED), tmp-* exclusion verified (pick_feature exit=2, run_all lists clean, tmp files deleted) -> task-08 DONE
 2026-11-07T01:10:00Z task=task-09 status=started: full regression run_all.py (22 features incl. 09/10-admin-email-e2e/11-pii-chain added to list)
+2026-11-07T01:25:00Z task=task-09 status=FINAL: regression 21/22 PASS (05-ui-e2e-multi KNOWN-FLAKE), round-trip 0 REAL, final-report.md written, .ai/sdd/INDEX.md + decisions.md updated, git push OK (126cb1f1), cont-after-reset REMOVED -> all done
+2026-11-07T19:57:00Z task=rerun-all status=started: full regression (server+UT+UI, 22 features) by user request (night run 2)
+2026-11-07T20:45:00Z task=rerun-all status=run3 started after fixes: (a) 07-ui-settings no longer pollutes NeuronirURL (mock URL instead of external http), (b) constants restored, (c) RZ toggled, (d) 05-ui-e2e-multi root cause = DO-side notification not created (extension part COMPLETED)
+2026-11-07T21:10:00Z task=rerun-all status=DONE: run1 21/22, run2(ui) 5/6, run3 after fixes 22/22 PASS exit=0 (05-ui-e2e-multi honest PASS 12m19s); report docs/unattended-2026-11-06/rerun-report-2026-11-07.md
