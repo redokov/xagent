@@ -14,7 +14,16 @@
         "runInContainer": false
     },
     "initInfobase": {
-        "initMethod": "fromSource"
+        "initMethod": "fromSource",
+        "templateDBPath": "C:/MyProjects/1cDevTry/build/ci_neurodoc_template.dt",
+        "vrunnerSettings": "tools/vrunner.json",
+        "extensions": [
+            {
+                "name": "НейроРезюмеСогласования",
+                "initMethod": "fromSource",
+                "path": "src/cfe/neurodoc-summary"
+            }
+        ]
     },
     "sonarqube": {
         "sonarQubeInstallation": "sonarqube10"

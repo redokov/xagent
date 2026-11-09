@@ -1,7 +1,7 @@
 {
     "$schema": "https://raw.githubusercontent.com/vanella-opensource/vanessa-runner/develop/schema/vrunner-schema.json",
     "default": {
-        "--ibconnection": "/Slocalhost\\ci_neurodoc",
+        "--ibconnection": "/F./build/ib",
         "--db-user": "Администратор",
         "--db-pwd": "",
         "--v8version": "8.5.4.2028",
