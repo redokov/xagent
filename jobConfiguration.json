@@ -5,7 +5,7 @@
     "sourceFormat": "designer",
     "stages": {
         "sonarqube": true,
-        "syntaxCheck": false,
+        "syntaxCheck": true,
         "bdd": false,
         "smoke": false,
         "yaxunit": false,
@@ -18,5 +18,8 @@
     },
     "sonarqube": {
         "sonarQubeInstallation": "sonarqube10"
+    },
+    "timeout": {
+        "syntaxCheck": 900
     }
 }
