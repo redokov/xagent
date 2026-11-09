@@ -1,0 +1,13 @@
+{
+    "$schema": "https://raw.githubusercontent.com/vanessa-opensource/vanessa-runner/develop/schema/vrunner-schema.json",
+    "default": {
+        "ibconnection": "/Slocalhost\\ci_neurodoc",
+        "db-user": "Администратор",
+        "db-pwd": "",
+        "v8version": "8.5.4.2028"
+    },
+    "vanessa": {
+        "features": "./tests/features",
+        "disablePopup": true
+    }
+}

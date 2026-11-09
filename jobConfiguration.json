@@ -1,0 +1,22 @@
+{
+    "$schema": "https://raw.githubusercontent.com/firstBitMarksistskaya/jenkins-lib/master/resources/schema.json",
+    "v8version": "8.5.4.2028",
+    "srcDir": "src/cfe/neurodoc-summary",
+    "sourceFormat": "designer",
+    "stages": {
+        "sonarqube": true,
+        "syntaxCheck": false,
+        "bdd": false,
+        "smoke": false,
+        "yaxunit": false,
+        "edtValidate": false,
+        "initSteps": false,
+        "runInContainer": false
+    },
+    "initInfobase": {
+        "initMethod": "fromSource"
+    },
+    "sonarqube": {
+        "sonarQubeInstallation": "sonarqube10"
+    }
+}
