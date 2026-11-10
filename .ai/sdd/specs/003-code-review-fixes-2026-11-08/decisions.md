@@ -15,3 +15,10 @@
 - 2026-11-09 T6: db-load-xml first pass rc=0 and CheckModules PASS; UpdateDBCfg command produced empty/ambiguous logs and is not claimed PASS; rz_toggle PASS; server 16/16 and full 22/22 PASS; DB extension dump captured, round-trip content compare remains pending; bsl-ls MCP unavailable.
 2026-11-09 T6b: direct UpdateDBCfg returned process_rc=0 and DumpResult=0; rz_toggle2 PASS; DB extension dump captured after update; server/full regression remain 16/16 and 22/22 PASS.
 2026-11-09 verification: static gates PASS; full scenario run `python scripts/run_all.py` PASS 22/22; db-dump XML PASS; compare_dump_dirs completed with 34 identical and 8 semantic-equal files, no REAL content diffs; BSL-LS MCP still blocked by gateway schema error.
+
+- 2026-11-09 (решения владельца по итогам ревью, сессия подтверждена интерактивной):
+  - LOW-01: оставить как есть — ручной «ПропуститьЗадачу» по-прежнему удаляет запись, статус manual-skip НЕ вводится. Follow-up закрыт без изменений кода.
+  - LOW-02: классификация ошибок (временные/постоянные) НЕ вводится — все неожиданные исключения остаются в retry-пути по действующему контракту надёжности. Follow-up закрыт как wont-fix.
+  - Т1/секрет: текущая схема устраивает (ключ в константе, смена вводом нового значения целиком). В бэклог записана задача «перенос OpenAI-ключа из константы в безопасное хранилище данных» — делать пока не будем.
+  - Сеанс интерактивный: UI-проверки можно запускать, статус SKIPPED:GUI для них больше не требуется.
+  - EVIDENCE-GAP-01 закрыт повторным прогоном BSL-LS (0 реальных ошибок, 21 Error — ложные срабатывания, классификация в review.md).
