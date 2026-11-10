@@ -4,7 +4,7 @@
 
 ## Статус
 
-**VERIFICATION COMPLETE / REVIEW APPROVED WITH FOLLOW-UPS** — T1–T5 реализованы или документированы; T6 подтверждён основными гейтами. Коммит/push не выполнялись.
+**VERIFICATION COMPLETE / REVIEW APPROVED WITH FOLLOW-UPS** — T1–T5 реализованы или документированы; T6 подтверждён основными гейтами. Коммит/push выполнены 2026-11-09 (c1ee635a). BSL-LS rerun 2026-11-09: 0 реальных ошибок, 21 Error — ложные срабатывания (EVIDENCE-GAP-01 закрыт, см. review.md).
 
 ## Задачи
 
@@ -28,7 +28,7 @@
 - `rz_toggle.bsl` — PASS; повторный `rz_toggle` — PASS.
 - `python scripts/run_all.py --suite server` — **16/16 PASS**.
 - `python scripts/run_all.py` — **22/22 PASS**, включая UI-фичи в подтверждённой интерактивной сессии.
-- BSL-LS MCP — **BLOCKED**: текущий gateway не принимает обязательный `src` и возвращает ошибку схемы; результат не выдан, PASS не заявляется.
+- BSL-LS MCP — **rerun 2026-11-09 (post-commit): PASS** — 19 файлов, 0 syntax errors; 21 Error — все ложные срабатывания (early-return commit pattern + main-config metadata); детальная классификация в `review.md` (EVIDENCE-GAP-01 CLOSED).
 
 ## Round-trip
 
@@ -40,7 +40,8 @@ DB extension dump после загрузки/update captured (`scripts/dump_ext
 - T1 не переводит сохранённый ключ в client context; существующее поле используется только для ввода нового значения.
 - Финальный review выполнен: `Approved with follow-ups`; SDD status переведён в `implementation:done`.
 - `.ai/sdd/specs/002-code-review-fixes` не менялась.
-- Коммит/push не выполнялись.
+- Коммит/push выполнены 2026-11-09: `c1ee635a` (28 файлов), master -> origin/master.
+- Stray-файл `" C"` (мусорный артефакт 67 байт) удалён из рабочей копии.
 
 ## Вердикт
 
