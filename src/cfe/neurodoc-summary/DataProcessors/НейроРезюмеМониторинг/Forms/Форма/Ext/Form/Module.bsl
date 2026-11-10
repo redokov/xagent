@@ -104,7 +104,8 @@
 	СводкаСтатусов = "QUEUED: " + Сводка.QUEUED
 		+ ", PROCESSING: " + Сводка.PROCESSING
 		+ ", COMPLETED: " + Сводка.COMPLETED
-		+ ", ERROR: " + Сводка.ERROR;
+		+ ", ERROR: " + Сводка.ERROR
+		+ ", SKIPPED: " + Сводка.SKIPPED;
 
 КонецПроцедуры
 
