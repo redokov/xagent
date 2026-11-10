@@ -6,7 +6,7 @@
     "stages": {
         "sonarqube": true,
         "syntaxCheck": true,
-        "bdd": false,
+        "bdd": true,
         "smoke": false,
         "yaxunit": false,
         "edtValidate": false,

@@ -8,8 +8,9 @@
         "--additional": "/DisplayAllFunctions /L ru"
     },
     "vanessa": {
-        "--path": "./tests/features",
-        "--vanessasettings": "./tests/bdd/VAParams.json"
+        "--path": "./tests/features/00-smoke.feature",
+        "--vanessasettings": "./tests/bdd/VAParams-ci.json",
+        "--pathvanessa": "C:/Program Files/OneScript/lib/vanessa-automation-single/vanessa-automation-single.epf"
     },
     "smoke": {
         "--path": "./tests/features/00-smoke.feature"

@@ -1,0 +1,33 @@
+{
+  "ИмяСборки": "neurodoc CI smoke (00-smoke.feature)",
+  "ВерсияПлатформы": "8.5.4",
+  "КаталогПоискаВерсииПлатформы": "C:\\Program Files\\1cv8",
+  "ПутьКVanessaAutomation": "C:\\Program Files\\OneScript\\lib\\vanessa-automation-single\\vanessa-automation-single.epf",
+  "КаталогФич": "$workspaceRoot/tests/features/00-smoke.feature",
+  "КаталогиБиблиотек": [],
+  "КлиентыТестирования": [
+    {
+      "Имя": "Основной",
+      "ПутьКИнфобазе": "/F \"$workspaceRoot/build/ib\" /N \"Администратор\" /P \"\"",
+      "ДопПараметры": "/DisableStartupMessages /DisableStartupDialogs",
+      "ТипКлиента": "Тонкий",
+      "ИмяКомпьютера": "localhost",
+      "ПортЗапускаТестКлиента": "1538"
+    }
+  ],
+  "ВыполнитьСценарии": "Истина",
+  "ЗавершитьРаботуСистемы": "Истина",
+  "ЗакрытьTestClientПослеЗапускаСценариев": "Истина",
+  "ДелатьЛогВыполненияСценариевВТекстовыйФайл": "Истина",
+  "ИмяФайлаЛогВыполненияСценариев": "$workspaceRoot/build/out/va_run_ci.log",
+  "ВыгружатьСтатусВыполненияСценариевВФайл": "Истина",
+  "ПутьКФайлуДляВыгрузкиСтатусаВыполненияСценариев": "$workspaceRoot/build/out/va_status_ci.log",
+  "ДелатьОтчетВФорматеАллюр": "Истина",
+  "КаталогOutputAllureБазовый": "$workspaceRoot/build/out/allure",
+  "ДелатьОтчетВФорматеjUnit": "Истина",
+  "КаталогOutputjUnit": "$workspaceRoot/build/out/jUnit/bdd",
+  "ДелатьОтчетВФорматеCucumberJson": "Истина",
+  "КаталогOutputCucumberJson": "$workspaceRoot/build/out/cucumber",
+  "ТаймаутЗапуска1С": "120",
+  "КаталогВыгрузкиСкриншотов": "$workspaceRoot/build/out/shots"
+}
