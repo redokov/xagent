@@ -20,7 +20,7 @@ from build_cyrillic import build_user, build_ext_name  # noqa: E402
 
 # --- Module constants -------------------------------------------------------
 
-V8_BIN_DIR = "C:/Program Files/1cv8/8.5.4.1683/bin"
+V8_BIN_DIR = "C:/Program Files/1cv8/8.5.4.2028/bin"
 V8_EXE = V8_BIN_DIR + "/1cv8.exe"
 IBCMD_EXE = V8_BIN_DIR + "/ibcmd.exe"
 
@@ -29,7 +29,7 @@ PROJECT_FILE = PROJECT_ROOT + "/.v8-project.json"
 CFE_DIR = PROJECT_ROOT + "/src/cfe/neurodoc-summary"
 LOG_DIR = PROJECT_ROOT + "/tests/logs"
 
-DB_LOAD_XML = "C:/Users/r.edokov/.pi/agent/skills/db-load-xml/scripts/db-load-xml.py"
+DB_LOAD_XML = "C:/MyProjects/PiPack/skills/1c/db-load-xml/scripts/db-load-xml.py"
 EPF_BUILD = "C:/Users/r.edokov/.pi/agent/skills/epf-build/scripts/epf-build.py"
 
 PY = sys.executable

@@ -6,7 +6,9 @@
 		<Metadata name="CommonForm.НейроРезюмеНастройки" id="2aa45cb5-9a79-438c-8a6f-a7676f37df44" configVersion="3a4ca925c89e93d0cf0ef18036d191050f968353"/>
 		<Metadata name="CommonForm.НейроРезюмеНастройки.Form" id="2aa45cb5-9a79-438c-8a6f-a7676f37df44.0" configVersion="7e20db860de3d6a47e83b4bcac89b2fc60261606"/>
 		<Metadata name="CommonModule.НейроРезюмеСервер" id="08eb3105-7bad-4d1e-a127-52ce667df00d" configVersion="a57e41596abe2a9fb1ee51ad2cde7f23420fa60f"/>
-		<Metadata name="CommonModule.НейроРезюмеСервер.Module" id="08eb3105-7bad-4d1e-a127-52ce667df00d.0" configVersion="fa1c1ba1ef86bb1483d5571bada4068c977f53ec"/>
+		<Metadata name="CommonModule.НейроРезюмеСервер.Module" id="08eb3105-7bad-4d1e-a127-52ce667df00d.0" configVersion="316454aa0577106feedef92ee70e89fd65d7bd89"/>
+		<Metadata name="CommonModule.ОбзорЗадач" id="3ef4f8c6-25fc-4564-9157-312066fb3dd4" configVersion="d90f489196c047d797f176f8aeffe5a34ac17f4f"/>
+		<Metadata name="CommonModule.ОбзорЗадач.Module" id="3ef4f8c6-25fc-4564-9157-312066fb3dd4.0" configVersion="71e6ca6ce82e7a04fea7163e56cedec99a6850ef"/>
 		<Metadata name="Configuration.НейроРезюмеСогласования" id="d2740209-c293-4a6f-93de-6f5efb15ad44" configVersion="e5e3e5532a9d57dc5998633e1443e048d1b8eec6"/>
 		<Metadata name="Constant.НейроРезюмеNeuronirURL" id="c9f9f12a-3b0b-441d-a608-a046090b609b" configVersion="b4a48f12ebf41fa45fb3b13f3ca9045d1c564c56"/>
 		<Metadata name="Constant.НейроРезюмеNeuronirURL.ManagerModule" id="c9f9f12a-3b0b-441d-a608-a046090b609b.1" configVersion="eea8f3f41329d08487e2205106ede58a65f27140"/>

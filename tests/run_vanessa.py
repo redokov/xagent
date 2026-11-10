@@ -21,7 +21,7 @@ from __future__ import print_function
 import argparse, json, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # project root
-V8_DIR = r"C:\Program Files\1cv8\8.5.4.1683\bin"
+V8_DIR = r"C:\Program Files\1cv8\8.5.4.2028\bin"
 V8C = os.path.join(V8_DIR, "1cv8c.exe")
 V8 = os.path.join(V8_DIR, "1cv8.exe")
 EPF = r"C:\Program Files\OneScript\lib\vanessa-automation-single\vanessa-automation-single.epf"

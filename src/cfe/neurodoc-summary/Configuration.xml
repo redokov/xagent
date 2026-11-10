@@ -79,6 +79,7 @@
 			<Subsystem>НейроРезюмеСогласования</Subsystem>
 			<Role>НейроРезюмеСогласования_ОсновнаяРоль</Role>
 			<CommonModule>НейроРезюмеСервер</CommonModule>
+			<CommonModule>ОбзорЗадач</CommonModule>
 			<EventSubscription>НейроРезюмеПередЗаписьюСогласования</EventSubscription>
 			<ScheduledJob>НейроРезюмеОбработкаОчереди</ScheduledJob>
 			<Constant>НейроРезюмеNeuronirURL</Constant>
